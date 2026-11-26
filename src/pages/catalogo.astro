@@ -1,0 +1,17 @@
+---
+/*
+  Página Catálogo (ruta "/catalogo").
+  Una página solo importa el Layout y ordena las secciones.
+*/
+import Layout from "../layouts/Layout.astro";
+import CabeceraColeccion from "../components/catalogo/CabeceraColeccion.astro";
+import HubSelectorProductos from "../components/catalogo/HubSelectorProductos.astro";
+import BannerAsesoria from "../components/catalogo/BannerAsesoria.astro";
+import { sitio } from "../datos/sitio";
+---
+
+<Layout title={`CATÁLOGO | ${sitio.nombre}`}>
+  <CabeceraColeccion />
+  <HubSelectorProductos />
+  <BannerAsesoria />
+</Layout>

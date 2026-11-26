@@ -1,0 +1,50 @@
+---
+/*
+  Sección A Medida (Personalización) en la página de inicio.
+  Disposición:
+    - Celular: tarjeta contenedor apilada verticalmente con texto arriba e imagen debajo.
+    - Computadora: bloque contenedor horizontal con tarjeta que ubica texto y botón CTA
+      a la izquierda y fotografía artesanal a la derecha.
+*/
+import { Image } from "astro:assets";
+import Contenedor from "../ui/Contenedor.astro";
+import Boton from "../ui/Boton.astro";
+import imgPersonalizado from "@pack/imagenes/personalizado.png";
+---
+
+<section class="border-b border-borde/20 bg-fondo py-14 sm:py-20">
+  <Contenedor>
+    <div class="group relative overflow-hidden bg-superficie borde-marca shadow-marca" data-revelar>
+      <div class="grid grid-cols-1 items-center md:grid-cols-2">
+        <!-- Columna de texto y acción -->
+        <div class="flex flex-col items-start p-6 sm:p-10 lg:p-12">
+          <p class="text-xs sm:text-sm font-semibold tracking-[0.25em] text-borde uppercase">
+            SERVICIO EXCLUSIVO
+          </p>
+
+          <h2 class="mt-3 font-titulos text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-texto leading-tight">
+            Diseña tu joya a medida
+          </h2>
+
+          <p class="mt-4 text-sm sm:text-base leading-relaxed text-texto-suave">
+            Convierte tus ideas en una pieza única. Nuestro equipo de artesanos te acompaña en todo
+            el proceso, desde el diseño hasta la creación.
+          </p>
+
+          <div class="mt-8">
+            <Boton href="/contacto">AGENDAR UNA CITA &rarr;</Boton>
+          </div>
+        </div>
+
+        <!-- Columna de imagen -->
+        <div class="relative h-64 sm:h-80 md:h-full min-h-[260px] md:min-h-[360px] w-full overflow-hidden bg-fondo/40">
+          <Image
+            src={imgPersonalizado}
+            alt="agendar ccita"
+            class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+          />
+        </div>
+      </div>
+    </div>
+  </Contenedor>
+</section>

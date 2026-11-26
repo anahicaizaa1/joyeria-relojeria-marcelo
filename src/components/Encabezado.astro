@@ -1,0 +1,404 @@
+---
+/*
+  Encabezado del sitio: logo centrado, menú de alta joyería y botón de Favoritos interactivo.
+  - Incluye ícono de corazón con contador de favoritos en vivo.
+  - Al dar clic en el corazón se despliega el panel lateral con las piezas guardadas.
+  - Guarda y lee los favoritos en tiempo real desde el almacenamiento local (localStorage).
+*/
+import { Image } from "astro:assets";
+import Contenedor from "./ui/Contenedor.astro";
+import { menu } from "../datos/sitio";
+import logoMarcelo from "@pack/logos/Logotipo joyería Marcelo.png";
+
+const actual = Astro.url.pathname.replace(/\/$/, "") || "/";
+const esInicio = actual === "/";
+---
+
+<header
+  id="encabezado-sitio"
+  data-inicio={esInicio ? "true" : "false"}
+  class:list={[
+    "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+    esInicio
+      ? "group bg-transparent text-marca-contraste"
+      : "border-b border-borde/30 bg-fondo text-texto shadow-marca",
+  ]}
+>
+  <Contenedor class="relative flex flex-col items-center justify-center gap-3 py-4 text-center">
+    <!-- Botón flotante de Favoritos (esquina superior derecha en desktop / móvil) -->
+    <div class="absolute top-4 right-4 z-10 sm:top-5 sm:right-6">
+      <button
+        type="button"
+        id="btn-abrir-favoritos"
+        aria-label="Ver piezas favoritas guardadas"
+        class:list={[
+          "group/fav relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-all",
+          esInicio
+            ? "border-marca-contraste/30 text-marca-contraste hover:border-borde hover:bg-fondo hover:text-texto"
+            : "border-borde/40 bg-superficie text-texto shadow-xs hover:border-borde hover:text-borde",
+        ]}
+      >
+        <!-- Ícono de corazón -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-5 w-5 transition-transform group-hover/fav:scale-110"
+        >
+          <path
+            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+          ></path>
+        </svg>
+
+        <!-- Contador numérico de favoritos -->
+        <span
+          id="contador-favoritos"
+          class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-borde text-[9px] font-bold text-marca-contraste shadow-xs"
+        >
+          0
+        </span>
+      </button>
+    </div>
+
+    <!-- Logotipo centrado -->
+    <a href="/" class="inline-block transition-transform hover:opacity-90">
+      <Image
+        id="logo-sitio"
+        src={logoMarcelo}
+        alt="JOYERIA Y RELOJERIA MARCELO"
+        class:list={[
+          "h-14 w-auto max-w-[280px] object-contain transition-all duration-300 sm:h-18 sm:max-w-[340px] md:h-20 md:max-w-[380px]",
+          esInicio ? "brightness-0 invert group-hover:filter-none" : "filter-none",
+        ]}
+        loading="eager"
+      />
+    </a>
+
+    <!-- Menú de navegación principal -->
+    <nav aria-label="Principal" class="w-full">
+      <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:gap-x-8">
+        {
+          menu.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={item.href === actual ? "page" : undefined}
+                class:list={[
+                  "enlace-menu text-xs tracking-widest uppercase underline-offset-8 transition-colors hover:underline sm:text-sm",
+                  esInicio
+                    ? "text-marca-contraste/90 group-hover:text-texto-suave hover:text-marca-contraste group-hover:hover:text-texto aria-[current=page]:font-semibold aria-[current=page]:text-marca-contraste group-hover:aria-[current=page]:text-texto"
+                    : "text-texto-suave hover:text-texto aria-[current=page]:font-semibold aria-[current=page]:text-texto",
+                ]}
+              >
+                {item.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </Contenedor>
+</header>
+
+<!-- PANEL LATERAL DESLIZABLE DE FAVORITOS (DRAWER) -->
+<div
+  id="drawer-favoritos"
+  class="fixed inset-0 z-[120] hidden bg-marca/70 backdrop-blur-xs transition-opacity duration-300"
+>
+  <aside
+    id="drawer-caja"
+    class="absolute top-0 right-0 flex h-full w-full max-w-md translate-x-full flex-col justify-between border-l border-borde/30 bg-superficie shadow-2xl transition-transform duration-300"
+  >
+    <!-- Cabecera del panel -->
+    <div class="flex items-center justify-between border-b border-borde/20 bg-fondo/80 p-5">
+      <div class="flex items-center gap-2">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="h-5 w-5 text-borde"
+        >
+          <path
+            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+          ></path>
+        </svg>
+        <h2 class="font-titulos text-xl font-bold tracking-tight text-texto">
+          Tus piezas favoritas
+        </h2>
+      </div>
+
+      <button
+        type="button"
+        id="btn-cerrar-favoritos"
+        aria-label="Cerrar favoritos"
+        class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-borde/30 bg-superficie text-texto transition-colors hover:text-borde"
+      >
+        <span class="text-lg leading-none">&times;</span>
+      </button>
+    </div>
+
+    <!-- Lista de piezas guardadas -->
+    <div id="lista-favoritos" class="flex-1 space-y-4 overflow-y-auto p-5">
+      <!-- Se llena dinámicamente con JavaScript -->
+    </div>
+
+    <!-- Pie del panel con acciones -->
+    <div class="space-y-3 border-t border-borde/20 bg-fondo/80 p-5">
+      <a
+        id="btn-consultar-todos-favs"
+        href="/catalogo"
+        class="block w-full rounded-marca bg-marca px-4 py-3 text-center font-texto text-xs font-bold tracking-wider text-marca-contraste uppercase shadow-sm transition hover:opacity-90"
+      >
+        Explorar más en Catálogo &rarr;
+      </a>
+      <button
+        type="button"
+        id="btn-vaciar-favoritos"
+        class="block w-full cursor-pointer text-center font-texto text-[11px] font-semibold text-texto-suave transition hover:text-borde"
+      >
+        Vaciar lista de favoritos
+      </button>
+    </div>
+  </aside>
+</div>
+
+<script>
+  // MANEJO DEL ENCABEZADO EN SCROLL Y HOVER
+  const header = document.getElementById("encabezado-sitio");
+  const logo = document.getElementById("logo-sitio");
+  const enlaces = document.querySelectorAll<HTMLAnchorElement>(".enlace-menu");
+  const btnFavIcon = document.getElementById("btn-abrir-favoritos");
+  const esInicio = header?.dataset.inicio === "true";
+
+  if (esInicio && header && logo) {
+    let mouseEncima = false;
+
+    const pintarOscuro = () => {
+      header.classList.remove("bg-transparent", "text-marca-contraste");
+      header.classList.add("bg-fondo", "text-texto", "shadow-marca", "border-b", "border-borde/30");
+      logo.classList.remove("brightness-0", "invert");
+      logo.classList.add("filter-none");
+
+      btnFavIcon?.classList.remove("border-marca-contraste/30", "text-marca-contraste");
+      btnFavIcon?.classList.add("border-borde/40", "bg-superficie", "text-texto");
+
+      enlaces.forEach((enlace) => {
+        enlace.classList.remove("text-marca-contraste/90", "text-marca-contraste");
+        enlace.classList.add("text-texto-suave");
+      });
+    };
+
+    const pintarBlanco = () => {
+      header.classList.add("bg-transparent", "text-marca-contraste");
+      header.classList.remove(
+        "bg-fondo",
+        "text-texto",
+        "shadow-marca",
+        "border-b",
+        "border-borde/30",
+      );
+      logo.classList.add("brightness-0", "invert");
+      logo.classList.remove("filter-none");
+
+      btnFavIcon?.classList.add("border-marca-contraste/30", "text-marca-contraste");
+      btnFavIcon?.classList.remove("border-borde/40", "bg-superficie", "text-texto");
+
+      enlaces.forEach((enlace) => {
+        enlace.classList.add("text-marca-contraste/90");
+        enlace.classList.remove("text-texto-suave");
+      });
+    };
+
+    const actualizar = () => {
+      if (window.scrollY > 50 || mouseEncima) {
+        pintarOscuro();
+      } else {
+        pintarBlanco();
+      }
+    };
+
+    header.addEventListener("mouseenter", () => {
+      mouseEncima = true;
+      actualizar();
+    });
+
+    header.addEventListener("mouseleave", () => {
+      mouseEncima = false;
+      actualizar();
+    });
+
+    window.addEventListener("scroll", actualizar, { passive: true });
+    actualizar();
+  }
+
+  // LÓGICA DE FAVORITOS CON LOCALSTORAGE
+  interface ItemFavorito {
+    id: string;
+    nombre: string;
+    precio: string;
+    imagen: string;
+  }
+
+  const STORAGE_KEY = "marcelo_joyeria_favoritos";
+  const drawer = document.getElementById("drawer-favoritos");
+  const drawerCaja = document.getElementById("drawer-caja");
+  const btnAbrir = document.getElementById("btn-abrir-favoritos");
+  const btnCerrar = document.getElementById("btn-cerrar-favoritos");
+  const listaContenedor = document.getElementById("lista-favoritos");
+  const contadorBadge = document.getElementById("contador-favoritos");
+  const btnVaciar = document.getElementById("btn-vaciar-favoritos");
+
+  const obtenerFavoritos = (): ItemFavorito[] => {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      return data ? JSON.parse(data) : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const guardarFavoritos = (favs: ItemFavorito[]) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(favs));
+    } catch {}
+    actualizarVistaFavoritos();
+  };
+
+  const actualizarVistaFavoritos = () => {
+    const favs = obtenerFavoritos();
+
+    // Actualizar badge del corazón
+    if (contadorBadge) {
+      contadorBadge.textContent = favs.length.toString();
+      if (favs.length === 0) {
+        contadorBadge.classList.add("opacity-0");
+      } else {
+        contadorBadge.classList.remove("opacity-0");
+      }
+    }
+
+    // Renderizar lista en el drawer
+    if (listaContenedor) {
+      if (favs.length === 0) {
+        listaContenedor.innerHTML = `
+          <div class="py-12 text-center text-texto-suave">
+            <p class="font-titulos text-lg font-bold text-texto">Tu lista está vacía</p>
+            <p class="mt-1 text-xs">Toca el corazón en cualquier joya del catálogo para guardarla aquí.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listaContenedor.innerHTML = "";
+      favs.forEach((item) => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className =
+          "flex items-center gap-3 rounded-marca border border-borde/25 bg-fondo p-3 shadow-xs";
+
+        tarjeta.innerHTML = `
+          <div class="h-16 w-16 shrink-0 overflow-hidden rounded-marca bg-superficie border border-borde/20 p-1 flex items-center justify-center">
+            <img src="${item.imagen}" alt="${item.nombre}" class="h-full w-full object-contain" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-texto text-xs font-semibold text-texto truncate">${item.nombre}</h4>
+            <p class="font-texto text-xs font-bold text-borde mt-0.5">$ ${parseFloat(item.precio || "0").toLocaleString()}</p>
+            <a
+              href="https://wa.me/593995091288?text=${encodeURIComponent(`Hola Joyería Marcelo, deseo consultar sobre la pieza que guardé: ${item.nombre} ($ ${item.precio}).`)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block font-texto text-[10px] font-bold uppercase tracking-wider text-texto hover:text-borde transition underline mt-1"
+            >
+              Consultar por WhatsApp &rarr;
+            </a>
+          </div>
+          <button
+            type="button"
+            data-remover-id="${item.id}"
+            title="Quitar de favoritos"
+            class="btn-quitar-fav p-1.5 text-texto-suave hover:text-red-600 transition cursor-pointer"
+          >
+            &times;
+          </button>
+        `;
+
+        tarjeta.querySelector(".btn-quitar-fav")?.addEventListener("click", () => {
+          const nuevos = obtenerFavoritos().filter((f) => f.id !== item.id);
+          guardarFavoritos(nuevos);
+        });
+
+        listaContenedor.appendChild(tarjeta);
+      });
+    }
+  };
+
+  const abrirDrawer = () => {
+    actualizarVistaFavoritos();
+    if (!drawer || !drawerCaja) return;
+    drawer.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => {
+      drawerCaja.classList.remove("translate-x-full");
+    }, 10);
+  };
+
+  const cerrarDrawer = () => {
+    if (!drawer || !drawerCaja) return;
+    drawerCaja.classList.add("translate-x-full");
+    setTimeout(() => {
+      drawer.classList.add("hidden");
+      document.body.style.overflow = "";
+    }, 300);
+  };
+
+  btnAbrir?.addEventListener("click", abrirDrawer);
+  btnCerrar?.addEventListener("click", cerrarDrawer);
+  drawer?.addEventListener("click", (e) => {
+    if (e.target === drawer) cerrarDrawer();
+  });
+
+  btnVaciar?.addEventListener("click", () => {
+    guardarFavoritos([]);
+  });
+
+  // Escuchar cuando el usuario hace clic en el corazón de cualquier tarjeta de catálogo
+  document.addEventListener("click", (e) => {
+    const target = e.target as HTMLElement;
+    const botonCorazon = target.closest<HTMLButtonElement>("button[aria-label*='Favorito']");
+
+    if (botonCorazon) {
+      e.stopPropagation(); // Evita abrir el modal de compra al tocar el corazón
+
+      const tarjeta = botonCorazon.closest<HTMLElement>(".tarjeta-producto");
+      if (!tarjeta) return;
+
+      const id = tarjeta.dataset.id || "";
+      const nombre = tarjeta.dataset.nombre || "";
+      const precio = tarjeta.dataset.precio || "";
+      const img = tarjeta.querySelector<HTMLImageElement>(".imagen-tarjeta-principal")?.src || "";
+
+      let favs = obtenerFavoritos();
+      const yaExiste = favs.some((f) => f.id === id);
+
+      if (yaExiste) {
+        favs = favs.filter((f) => f.id !== id);
+        botonCorazon.classList.remove("text-borde");
+        botonCorazon.classList.add("text-texto-suave/80");
+      } else {
+        favs.push({ id, nombre, precio, imagen: img });
+        botonCorazon.classList.remove("text-texto-suave/80");
+        botonCorazon.classList.add("text-borde");
+      }
+
+      guardarFavoritos(favs);
+    }
+  });
+
+  // Inicializar al cargar
+  actualizarVistaFavoritos();
+</script>

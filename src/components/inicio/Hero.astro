@@ -1,0 +1,45 @@
+---
+/*
+  Hero Banner inmersivo de pantalla completa (min-h-screen).
+  Comienza desde la parte superior absoluta de la pantalla (top-0) quedando detrás del encabezado.
+*/
+import Contenedor from "../ui/Contenedor.astro";
+import Boton from "../ui/Boton.astro";
+import videoHero from "@pack/imagenes/inicio.mp4";
+---
+
+<section
+  class="relative flex min-h-screen w-full items-center justify-start overflow-hidden bg-marca"
+>
+  <!-- Video a pantalla completa de fondo -->
+  <div class="absolute inset-0 z-0">
+    <video autoplay muted loop playsinline class="h-full w-full object-cover object-center">
+      <source src={videoHero} type="video/mp4" />
+    </video>
+    <!-- Filtro sutil para garantizar legibilidad del texto en cualquier monitor -->
+    <div class="absolute inset-0 bg-marca/50 sm:bg-marca/40"></div>
+  </div>
+
+  <!-- Contenido alineado al estilo de la referencia -->
+  <Contenedor class="relative z-10 pt-36 pb-20 md:pt-44 md:pb-28">
+    <div class="max-w-xl text-left" data-revelar>
+      <p class="text-xs font-semibold tracking-[0.25em] text-borde uppercase sm:text-sm">
+        JOYERIA Y RELOJERIA MARCELO
+      </p>
+
+      <h1
+        class="mt-4 font-titulos text-3xl leading-tight font-semibold tracking-tight text-marca-contraste uppercase sm:text-5xl lg:text-6xl"
+      >
+        Joyeria con Historia
+      </h1>
+
+      <p class="mt-6 text-base leading-relaxed text-marca-contraste/90 sm:text-lg">
+        Diseños artesanales en oro de 18k y piedras preciosas hechos en nuestro taller.
+      </p>
+
+      <div class="mt-8">
+        <Boton href="/catalogo">Ver Colección</Boton>
+      </div>
+    </div>
+  </Contenedor>
+</section>

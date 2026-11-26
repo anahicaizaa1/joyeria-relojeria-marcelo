@@ -1,0 +1,17 @@
+---
+/*
+  Página Nuestra Historia (ruta "/nuestra-historia").
+  Una página solo importa el Layout y ordena las secciones.
+*/
+import Layout from "../layouts/Layout.astro";
+import CabeceraEditorial from "../components/nuestrahistoria/CabeceraEditorial.astro";
+import CronicaValores from "../components/nuestrahistoria/CronicaValores.astro";
+import ProcesoOrfebre from "../components/nuestrahistoria/ProcesoOrfebre.astro";
+import { sitio } from "../datos/sitio";
+---
+
+<Layout title={`NUESTRA HISTORIA | ${sitio.nombre}`}>
+  <CabeceraEditorial />
+  <CronicaValores />
+  <ProcesoOrfebre />
+</Layout>

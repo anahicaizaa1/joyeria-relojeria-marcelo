@@ -1,0 +1,54 @@
+---
+/*
+  Cabecera de la página Contacto.
+  Estilo banner panorámico editorial coherente con las demás páginas interiores:
+  - Fondo cálido con degradado suave hacia la izquierda.
+  - Línea dorada con etiqueta "CONTACTO".
+  - Título H1 "Estamos aquí para ayudarte" y texto descriptivo a la izquierda.
+  - Imagen de detalle orfebre/relojería a la derecha con fundido elegante.
+*/
+import { Image } from "astro:assets";
+import Contenedor from "../ui/Contenedor.astro";
+import imgRelojeria from "@pack/imagenes/Servicios.jpg";
+---
+
+<section
+  class="relative flex min-h-[220px] w-full items-center overflow-hidden border-b border-borde/20 bg-[#EFECE6] pt-28 pb-10 sm:min-h-[260px] sm:pt-32 md:min-h-[300px] md:pt-36"
+>
+  <!-- Imagen panorámica a la derecha con fundido hacia la izquierda -->
+  <div class="absolute inset-y-0 right-0 z-0 w-full sm:w-3/4 md:w-3/5 lg:w-1/2">
+    <Image
+      src={imgRelojeria}
+      alt="Atención y taller de relojería Marcelo"
+      class="h-full w-full object-cover object-center"
+      loading="eager"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-[#EFECE6] via-[#EFECE6]/80 to-transparent sm:via-[#EFECE6]/60"
+    >
+    </div>
+  </div>
+
+  <!-- Contenido tipográfico a la izquierda -->
+  <Contenedor class="relative z-10">
+    <div class="max-w-xl text-left" data-revelar>
+      <div class="flex items-center gap-3">
+        <span class="h-0.5 w-8 bg-borde"></span>
+        <p class="text-[11px] font-semibold tracking-[0.28em] text-borde uppercase sm:text-xs">
+          CONTACTO
+        </p>
+      </div>
+
+      <h1
+        class="mt-3 font-titulos text-3xl leading-tight font-bold tracking-tight text-texto sm:text-4xl md:text-5xl lg:text-6xl"
+      >
+        Estamos aquí para ayudarte
+      </h1>
+
+      <p class="mt-3 max-w-md text-sm leading-relaxed text-texto-suave sm:text-base">
+        Agenda una cita, escríbenos o visítanos. Será un placer atenderte en nuestro taller o en
+        tienda.
+      </p>
+    </div>
+  </Contenedor>
+</section>

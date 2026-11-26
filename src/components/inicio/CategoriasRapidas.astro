@@ -1,0 +1,84 @@
+---
+/*
+  Sección Categorías Rápidas (Página Inicio).
+  Aplica el Detalle 2a (Referencia Pandora): fila horizontal interactiva de botones/filtros
+  representados por íconos circulares con fotos de producto y texto inferior descriptivo.
+  Disposición:
+    - Celular: fila horizontal de botones con desplazamiento táctil suave sin scrollbar molesto.
+    - Computadora: fila horizontal centrada con íconos circulares de producto y etiqueta debajo.
+*/
+import { Image } from "astro:assets";
+import Contenedor from "../ui/Contenedor.astro";
+
+import imgAnillos from "@pack/imagenes/anillos.jpg";
+import imgDijes from "@pack/imagenes/dije.jpg";
+import imgAretes from "@pack/imagenes/aretes.jpg";
+import imgArosMatrimonio from "@pack/imagenes/aros de matrimonio.jpg";
+
+const categorias = [
+  {
+    nombre: "Anillos",
+    imagen: imgAnillos,
+    alt: "anillos.jpg",
+    href: "/catalogo",
+  },
+  {
+    nombre: "Dijes",
+    imagen: imgDijes,
+    alt: "dije.jpg",
+    href: "/catalogo",
+  },
+  {
+    nombre: "Aretes",
+    imagen: imgAretes,
+    alt: "aretes.jpg",
+    href: "/catalogo",
+  },
+  {
+    nombre: "Aros de matrimonio",
+    imagen: imgArosMatrimonio,
+    alt: "aros de matrimonio.jpg",
+    href: "/catalogo",
+  },
+];
+---
+
+<section class="border-b border-borde/20 bg-fondo py-10 sm:py-14">
+  <Contenedor>
+    <div
+      class="flex items-center justify-start gap-6 overflow-x-auto pb-4 pt-2 no-scrollbar sm:justify-center sm:gap-10 sm:pb-0 md:gap-14"
+      data-revelar-cascada
+    >
+      {categorias.map((cat) => (
+        <a
+          href={cat.href}
+          class="group flex flex-col items-center gap-3 text-center transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-borde"
+        >
+          <div class="relative h-20 w-20 overflow-hidden rounded-full borde-marca bg-superficie p-1 shadow-marca transition-all duration-300 group-hover:border-borde group-hover:shadow-lg sm:h-24 sm:w-24 md:h-28 md:w-28">
+            <div class="h-full w-full overflow-hidden rounded-full bg-superficie">
+              <Image
+                src={cat.imagen}
+                alt={cat.alt}
+                class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+          </div>
+          <span class="font-texto text-xs sm:text-sm font-medium tracking-wider text-texto transition-colors group-hover:text-borde uppercase">
+            {cat.nombre}
+          </span>
+        </a>
+      ))}
+    </div>
+  </Contenedor>
+</section>
+
+<style>
+  /* Oculta la barra de scroll nativa en móvil manteniendo el desplazamiento horizontal fluido */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>

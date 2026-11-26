@@ -1,0 +1,19 @@
+---
+/*
+  Página de inicio (ruta "/").
+  Una página solo importa el Layout y ordena las secciones.
+*/
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/inicio/Hero.astro";
+import CategoriasRapidas from "../components/inicio/CategoriasRapidas.astro";
+import ResenasGarantia from "../components/inicio/ResenasGarantia.astro";
+import AMedida from "../components/inicio/AMedida.astro";
+import { sitio } from "../datos/sitio";
+---
+
+<Layout title={`INICIO | ${sitio.nombre}`}>
+  <Hero />
+  <CategoriasRapidas />
+  <ResenasGarantia />
+  <AMedida />
+</Layout>

@@ -1,0 +1,49 @@
+---
+/*
+  Banner de Cita y Contacto al pie de la página Servicios.
+  Disposición:
+    - Celular: tarjeta centrada con texto y botón apilados.
+    - Computadora: franja horizontal destacada con texto a la izquierda
+      y botón de llamado a la acción a la derecha.
+*/
+import Contenedor from "../ui/Contenedor.astro";
+import Boton from "../ui/Boton.astro";
+---
+
+<section class="border-b border-borde/20 bg-fondo py-12 sm:py-16">
+  <Contenedor>
+    <div
+      class="rounded-marca bg-superficie p-8 shadow-marca transition-all duration-300 borde-marca sm:p-10 md:p-12"
+      data-revelar
+    >
+      <div
+        class="flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left"
+      >
+        <!-- Bloque de texto -->
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-borde"></span>
+            <p class="text-[11px] font-semibold tracking-[0.25em] text-borde uppercase sm:text-xs">
+              ATENCIÓN PERSONALIZADA EN TALLER
+            </p>
+          </div>
+
+          <h2
+            class="mt-3 font-titulos text-2xl leading-tight font-bold tracking-tight text-texto sm:text-3xl md:text-4xl"
+          >
+            ¿Necesitas una revisión o mantenimiento?
+          </h2>
+
+          <p class="mt-3 font-texto text-sm leading-relaxed text-texto-suave sm:text-base">
+            Agenda una cita previa en nuestro taller para evaluar tu joya o reloj sin compromiso.
+          </p>
+        </div>
+
+        <!-- Botón de acción -->
+        <div class="shrink-0">
+          <Boton href="/contacto"> AGENDAR EN TALLER &rarr; </Boton>
+        </div>
+      </div>
+    </div>
+  </Contenedor>
+</section>

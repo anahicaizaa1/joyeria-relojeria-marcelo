@@ -1,0 +1,80 @@
+---
+/*
+  Preguntas reales que la gente hace al dejar una joya o reloj en el taller.
+  Aporta credibilidad y elimina la sensación de "sitio hecho con IA".
+*/
+import Contenedor from "../ui/Contenedor.astro";
+
+const faqs = [
+  {
+    pregunta: "¿Puedo traer mi propio oro roto o viejo para hacer una joya nueva?",
+    respuesta:
+      "Totalmente. Es uno de los trabajos más comunes en nuestro taller: traes tus cadenas cortadas, aretes sin par o alianzas antiguas, las pesamos frente a ti, fundimos el metal al fuego y forjamos el diseño que elijas (anillos de grado, aros de boda, dijes, etc.). Solo pagas la mano de obra del orfebre.",
+  },
+  {
+    pregunta: "¿Cuánto tiempo se demoran en cambiar una pila o achicar un anillo?",
+    respuesta:
+      "El cambio de pila, colocación de correas y limpieza express de anillos se hace en 15 a 30 minutos mientras esperas en la tienda. Para un ajuste de medida que requiera corte, soldadura al fuego y pulido espejo, normalmente está listo en 24 horas hábiles.",
+  },
+  {
+    pregunta: "¿Cómo sé que no van a cambiar mi piedra o el peso de mi oro?",
+    respuesta:
+      "Trabajamos con transparencia absoluta desde 1976. Al recibir tu pieza, la pesamos en la balanza digital sobre el mostrador, anotamos los gramos exactos en tu nota de entrega y revisamos juntos los sellos de contraste y las características de las piedras con lupa antes de que entre al taller.",
+  },
+  {
+    pregunta: "¿Dan garantía sobre las reparaciones?",
+    respuesta:
+      "Sí. Todas nuestras soldaduras y ajustes tienen garantía de firmeza. Si una soldadura hecha por nosotros cede o necesitas un microajuste extra en la medida de tu anillo, lo corregimos sin costo alguno en los primeros 30 días.",
+  },
+];
+---
+
+<section class="border-b border-borde/20 bg-fondo py-14 sm:py-20">
+  <Contenedor>
+    <div class="mx-auto max-w-3xl">
+      <div class="mb-10 text-center" data-revelar>
+        <p class="text-xs font-semibold tracking-[0.25em] text-borde uppercase">
+          TRANSPARENCIA Y CONFIANZA
+        </p>
+        <h2 class="mt-2 font-titulos text-3xl font-bold tracking-tight text-texto sm:text-4xl">
+          Preguntas frecuentes en nuestro taller
+        </h2>
+        <p class="mt-2 text-xs text-texto-suave sm:text-sm">
+          Lo que todo cliente quiere saber antes de dejar una pieza valiosa en manos de un artesano.
+        </p>
+      </div>
+
+      <!-- Acordeones limpios con <details> -->
+      <div class="space-y-3" data-revelar-cascada>
+        {
+          faqs.map((faq) => (
+            <details class="group cursor-pointer rounded-marca bg-superficie p-4 shadow-xs transition-colors borde-marca sm:p-5 [&_summary::-webkit-details-marker]:hidden">
+              <summary class="flex items-center justify-between gap-4 font-texto text-xs font-bold text-texto sm:text-sm">
+                <span>{faq.pregunta}</span>
+                <span class="shrink-0 text-sm text-borde transition-transform duration-300 group-open:rotate-180">
+                  ▼
+                </span>
+              </summary>
+              <div class="mt-3 border-t border-borde/15 pt-3 font-texto text-xs leading-relaxed text-texto-suave sm:text-sm">
+                <p>{faq.respuesta}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+
+      <!-- Pie de dudas con enlace directo -->
+      <div class="mt-8 text-center text-xs text-texto-suave">
+        ¿Tienes otra consulta sobre tu reloj o joya?{" "}
+        <a
+          href="https://wa.me/593995091288"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-borde underline hover:text-texto"
+        >
+          Escríbenos directamente al WhatsApp del taller
+        </a>
+      </div>
+    </div>
+  </Contenedor>
+</section>

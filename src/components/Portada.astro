@@ -1,0 +1,30 @@
+---
+/*
+  Portada: la primera sección que se ve. Contiene el único <h1> de la página.
+*/
+import Boton from "./ui/Boton.astro";
+---
+
+<section id="inicio" class="border-b-3 border-tinta">
+  <div class="mx-auto max-w-5xl px-4 py-20 sm:px-6 md:py-32">
+    <p class="font-mono text-xs tracking-widest text-gris-600 uppercase" data-revelar>
+      Paquete de inicio
+    </p>
+
+    <h1 class="mt-4 text-5xl leading-none font-bold tracking-tight md:text-8xl" data-revelar>
+      Plantilla <span class="bg-acento px-2">lista</span>
+    </h1>
+
+    <p class="mt-8 max-w-2xl text-lg text-gris-800 md:text-xl" data-revelar>
+      Si ves esta página con su estilo y las tarjetas de abajo aparecen al bajar, tu entorno
+      funciona. Ahora pídele al agente que construya tu sitio, una sección a la vez.
+    </p>
+
+    <div class="mt-10 flex flex-wrap gap-4" data-revelar>
+      <Boton href="#comprobacion">Ver comprobación</Boton>
+      <Boton href="https://docs.astro.build/es/getting-started/" variante="secundario">
+        Documentación de Astro
+      </Boton>
+    </div>
+  </div>
+</section>

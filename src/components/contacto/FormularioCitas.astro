@@ -1,0 +1,123 @@
+---
+/*
+  Formulario de Citas (Página Contacto).
+  Campos ordenados: Nombre completo, Correo electrónico, Teléfono,
+  Servicio de interés, Fecha preferida y Mensaje adicional.
+  Botón de envío "SOLICITAR CITA" en color marca con tipografía contrastada.
+*/
+---
+
+<div class="rounded-marca bg-superficie p-6 shadow-marca borde-marca sm:p-8 md:p-10" data-revelar>
+  <div class="mb-6">
+    <p class="text-[11px] font-semibold tracking-[0.25em] text-borde uppercase sm:text-xs">
+      AGENDA TU CITA
+    </p>
+    <h2 class="mt-2 font-titulos text-2xl font-bold tracking-tight text-texto sm:text-3xl">
+      Contáctanos
+    </h2>
+    <p class="mt-2 text-xs leading-relaxed text-texto-suave sm:text-sm">
+      Completa el formulario y te contactaremos para confirmar tu cita en el horario que mejor te
+      convenga.
+    </p>
+  </div>
+
+  <form
+    class="space-y-4 font-texto text-xs sm:text-sm"
+    onsubmit="event.preventDefault(); alert('¡Gracias! Nos pondremos en contacto contigo a la brevedad para confirmar tu cita.');"
+  >
+    <!-- Nombre -->
+    <div>
+      <label for="nombre" class="mb-1 block font-medium text-texto"> Nombre completo * </label>
+      <input
+        type="text"
+        id="nombre"
+        name="nombre"
+        required
+        placeholder="Ej. Juan Pérez"
+        class="w-full rounded-marca border border-borde/40 bg-fondo px-3.5 py-2.5 text-texto placeholder:text-texto-suave/50 focus:border-borde focus:outline-none"
+      />
+    </div>
+
+    <!-- Correo y Teléfono -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        <label for="email" class="mb-1 block font-medium text-texto"> Correo electrónico * </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          placeholder="tu@correo.com"
+          class="w-full rounded-marca border border-borde/40 bg-fondo px-3.5 py-2.5 text-texto placeholder:text-texto-suave/50 focus:border-borde focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="telefono" class="mb-1 block font-medium text-texto"> Teléfono * </label>
+        <input
+          type="tel"
+          id="telefono"
+          name="telefono"
+          required
+          placeholder="+593 99..."
+          class="w-full rounded-marca border border-borde/40 bg-fondo px-3.5 py-2.5 text-texto placeholder:text-texto-suave/50 focus:border-borde focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <!-- Servicio y Fecha -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        <label for="servicio" class="mb-1 block font-medium text-texto">
+          Servicio de interés
+        </label>
+        <select
+          id="servicio"
+          name="servicio"
+          class="w-full rounded-marca border border-borde/40 bg-fondo px-3.5 py-2.5 text-texto focus:border-borde focus:outline-none"
+        >
+          <option value="diseno-a-medida">Diseño de joya a medida</option>
+          <option value="reparacion-joyas">Reparación de joyas</option>
+          <option value="mantenimiento-reloj">Mantenimiento de reloj</option>
+          <option value="grabado">Grabado personalizado</option>
+          <option value="engaste">Engaste de piedras</option>
+          <option value="otro">Otra consulta</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="fecha" class="mb-1 block font-medium text-texto"> Fecha preferida </label>
+        <input
+          type="date"
+          id="fecha"
+          name="fecha"
+          class="w-full rounded-marca border border-borde/40 bg-fondo px-3.5 py-2.5 text-texto focus:border-borde focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <!-- Mensaje -->
+    <div>
+      <label for="mensaje" class="mb-1 block font-medium text-texto">
+        Mensaje adicional (opcional)
+      </label>
+      <textarea
+        id="mensaje"
+        name="mensaje"
+        rows="3"
+        placeholder="Cuéntanos detalles sobre tu joya, reloj o el diseño que imaginas..."
+        class="w-full resize-none rounded-marca border border-borde/40 bg-fondo px-3.5 py-2.5 text-texto placeholder:text-texto-suave/50 focus:border-borde focus:outline-none"
+      ></textarea>
+    </div>
+
+    <!-- Botón de envío -->
+    <div class="pt-2">
+      <button
+        type="submit"
+        class="w-full rounded-marca bg-marca px-6 py-3 font-texto text-xs font-bold tracking-widest text-marca-contraste uppercase shadow-marca transition borde-marca hover:opacity-90 sm:text-sm"
+      >
+        SOLICITAR CITA &rarr;
+      </button>
+    </div>
+  </form>
+</div>

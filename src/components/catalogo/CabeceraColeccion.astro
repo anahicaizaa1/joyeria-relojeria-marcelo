@@ -1,0 +1,57 @@
+---
+/*
+  Cabecera Colección (Página Catálogo).
+  Estilo banner panorámico editorial idéntico al de Nuestra Historia:
+  - Fondo cálido con degradado hacia la izquierda.
+  - Línea dorada con etiqueta "COLECCIONES EXCLUSIVAS".
+  - Título H1 "Catálogo" y texto descriptivo a la izquierda.
+  - Fotografía "catalogoportada.jpg" a la derecha con fundido suave.
+*/
+import { Image } from "astro:assets";
+import Contenedor from "../ui/Contenedor.astro";
+import imgPortadaCatalogo from "@pack/imagenes/catalogoportada.jpg";
+---
+
+<section
+  class="relative flex min-h-[220px] w-full items-center overflow-hidden border-b border-borde/20 bg-[#EFECE6] pt-28 pb-10 sm:min-h-[260px] sm:pt-32 md:min-h-[300px] md:pt-36"
+>
+  <!-- Imagen panorámica a la derecha con fundido hacia la izquierda -->
+  <div class="absolute inset-y-0 right-0 z-0 w-full sm:w-3/4 md:w-3/5 lg:w-1/2">
+    <Image
+      src={imgPortadaCatalogo}
+      alt="Catálogo Joyería Marcelo"
+      class="h-full w-full object-cover object-center"
+      loading="eager"
+    />
+    <!-- Máscara de degradado para fundir la imagen suavemente con el fondo cálido -->
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-[#EFECE6] via-[#EFECE6]/80 to-transparent sm:via-[#EFECE6]/60"
+    >
+    </div>
+  </div>
+
+  <!-- Contenido tipográfico a la izquierda -->
+  <Contenedor class="relative z-10">
+    <div class="max-w-xl text-left" data-revelar>
+      <!-- Etiqueta dorada con línea horizontal -->
+      <div class="flex items-center gap-3">
+        <span class="h-0.5 w-8 bg-borde"></span>
+        <p class="text-[11px] font-semibold tracking-[0.28em] text-borde uppercase sm:text-xs">
+          COLECCIONES EXCLUSIVAS
+        </p>
+      </div>
+
+      <!-- Título principal H1 -->
+      <h1
+        class="mt-3 font-titulos text-3xl leading-tight font-bold tracking-tight text-texto uppercase sm:text-4xl md:text-5xl lg:text-6xl"
+      >
+        Catálogo
+      </h1>
+
+      <p class="mt-3 max-w-md text-sm leading-relaxed text-texto-suave sm:text-base">
+        Explora nuestras piezas artesanales forjadas en oro de 18k y plata legítima, elaboradas a
+        mano con precisión orfebre y diseños a medida.
+      </p>
+    </div>
+  </Contenedor>
+</section>

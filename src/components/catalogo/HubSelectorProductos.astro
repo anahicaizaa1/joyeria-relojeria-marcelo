@@ -1,0 +1,842 @@
+---
+/*
+  Cuerpo principal del Catálogo (Hub Selector y Productos).
+  - Tarjetas cuadradas idénticas (aspect-square).
+  - Carrusel / cambio de imagen en hover (Anillo piedra <-> imagen1, image5 <-> image5.1).
+  - Filtros técnicos funcionales (material, rango de precio, ordenación y categorías).
+  - Botón de corazón en cada pieza para agregar/quitar de favoritos con sincronización en vivo.
+  - Al hacer clic en la tarjeta se abre la pantalla con selector de tallas interactivo.
+  - Botón "Comprar →" en cada tarjeta.
+*/
+import { Image } from "astro:assets";
+import Contenedor from "../ui/Contenedor.astro";
+
+// Imágenes de categorías
+import imgCatAnillos from "@pack/imagenes/anillos.jpg";
+import imgCatDijes from "@pack/imagenes/dije.jpg";
+import imgCatAretes from "@pack/imagenes/aretes.jpg";
+import imgCatAros from "@pack/imagenes/aros de matrimonio.jpg";
+
+// Imágenes de productos
+import imgSolitario from "@pack/imagenes/anillo o.png";
+import imgEsmeralda from "@pack/imagenes/Esmeralda.png";
+import imgPiedra1 from "@pack/imagenes/Anillo piedra.png";
+import imgPiedra2 from "@pack/imagenes/imagen1.png";
+import imgAretesFlor from "@pack/imagenes/Aretes flor.png";
+import imgProducto2 from "@pack/imagenes/imagen2.jpg";
+import imgProducto3 from "@pack/imagenes/imagen3.png";
+import imgProducto4 from "@pack/imagenes/imagen4.png";
+import imgProducto5 from "@pack/imagenes/imagen5.png";
+import imgProducto51 from "@pack/imagenes/image5.1.png";
+
+const categoriasRapidas = [
+  { id: "todos", nombre: "Todos", imagen: imgCatAnillos },
+  { id: "anillos", nombre: "Anillos", imagen: imgCatAnillos },
+  { id: "dijes", nombre: "Dijes y Cadenas", imagen: imgCatDijes },
+  { id: "aretes", nombre: "Aretes", imagen: imgCatAretes },
+  { id: "aros", nombre: "Aros de Matrimonio", imagen: imgCatAros },
+];
+
+const productosCatalogo = [
+  {
+    id: 1,
+    nombre: "Anillo Solitario Oro 18k",
+    precio: 980,
+    categoria: "anillos",
+    tipoTalla: "anillo",
+    tallasDisponibles: ["5", "5.5", "6", "6.5", "7", "7.5", "8", "8.5", "9", "A medida"],
+    material: "oro-amarillo",
+    imagen: imgSolitario,
+    imagenSecundaria: null,
+    alt: "Anillo Solitario Oro 18k",
+    metal: "Oro amarillo legítimo de 18 kilates forjado al fuego",
+    piedra: "Circonia suiza de corte brillante montada en 4 garras reforzadas",
+    grabado: "Grabado caligráfico interior incluido (nombres, iniciales o fecha)",
+    tiempo: "Disponible de inmediato en stock o 3 días hábiles para ajuste exacto",
+    descripcionLarga: "Una pieza limpia y clásica forjada a mano en nuestro banco de trabajo. Si no conoces la medida exacta de tu dedo, te asesoramos en taller para calibrarla.",
+  },
+  {
+    id: 2,
+    nombre: "Cadena con Dije Esmeralda",
+    precio: 1540,
+    categoria: "dijes",
+    tipoTalla: "longitud",
+    tallasDisponibles: ["40 cm", "45 cm", "50 cm", "55 cm", "A medida"],
+    material: "oro-amarillo",
+    imagen: imgEsmeralda,
+    imagenSecundaria: null,
+    alt: "Cadena con Dije Esmeralda",
+    metal: "Oro amarillo de 18 kilates",
+    piedra: "Gema verde esmeralda ovalada seleccionada en montura protegida",
+    grabado: "Dije con posibilidad de calar iniciales al reverso",
+    tiempo: "Listo para entrega inmediata en taller o envío a domicilio",
+    descripcionLarga: "El brillo cálido del oro contrasta con el tono profundo de la gema. Cuenta con broche de seguridad de resorte reforzado.",
+  },
+  {
+    id: 3,
+    nombre: "Anillo Artesanal Piedra Zafiro",
+    precio: 680,
+    categoria: "anillos",
+    tipoTalla: "anillo",
+    tallasDisponibles: ["6", "6.5", "7", "7.5", "8", "8.5", "A medida"],
+    material: "plata",
+    imagen: imgPiedra1,
+    imagenSecundaria: imgPiedra2,
+    alt: "Anillo Artesanal Piedra Zafiro",
+    metal: "Plata 625 maciza con acabado texturizado a mano",
+    piedra: "Zafiro facetado al centro rodeado de microengastes laterales",
+    grabado: "Personalizable con acabado brillante o mate envejecido",
+    tiempo: "Ajuste de medida en 24 horas",
+    descripcionLarga: "Trabajado a pulso con cinceles tradicionales para darle carácter único al metal, resaltando la intensidad del cristal azul.",
+  },
+  {
+    id: 4,
+    nombre: "Aretes Clásicos Flor de Circonias",
+    precio: 200,
+    categoria: "aretes",
+    tipoTalla: "cierre",
+    tallasDisponibles: ["Tuerca Mariposa", "Tuerca a Rosca Segura"],
+    material: "plata",
+    imagen: imgAretesFlor,
+    imagenSecundaria: null,
+    alt: "Aretes Clásicos Flor de Circonias",
+    metal: "Plata 625 pulida a espejo con baño protector",
+    piedra: "Seis zirconias corte marquesa dispuestas en forma de pétalo",
+    grabado: "No aplica por tamaño de pieza",
+    tiempo: "Entrega inmediata",
+    descripcionLarga: "Aretes ligeros pensados para el uso cotidiano que no tiran del lóbulo y mantienen el brillo intacto con el paso del tiempo.",
+  },
+  {
+    id: 5,
+    nombre: "Anillos Corazón",
+    precio: 1250,
+    categoria: "aros",
+    tipoTalla: "anillo",
+    tallasDisponibles: ["5", "6", "6.5", "7", "7.5", "8", "A medida"],
+    material: "oro-blanco",
+    imagen: imgProducto2,
+    imagenSecundaria: null,
+    alt: "Anillos con piedra en forma de corazón",
+    metal: "Oro blanco de 18 kilates con acabado en rodio fino",
+    piedra: "Gema tallada en silueta de corazón con engaste de tres puntas",
+    grabado: "Iniciales o fecha interior sin costo",
+    tiempo: "Fabricación y pulido de 3 a 5 días si requiere talla especial",
+    descripcionLarga: "Una joya delicada de trazo fluido hecha para sellar promesas de amor y fechas conmemorativas.",
+  },
+  {
+    id: 6,
+    nombre: "Aros Matrimoniales Lucia",
+    precio: 450,
+    categoria: "aros",
+    tipoTalla: "duo",
+    tallasDisponibles: ["Tallas 5 a 12 (Se ajustan ambas en taller)"],
+    material: "plata",
+    imagen: imgProducto3,
+    imagenSecundaria: null,
+    alt: "Aros Matrimoniales",
+    metal: "Juego de dos aros en Plata 625 sólida",
+    piedra: "Diseño puramente metálico sin piedras (opción de añadir diamante pequeño)",
+    grabado: "Grabado interno de los dos aros incluido de cortesía",
+    tiempo: "Elaboración en 3 días hábiles",
+    descripcionLarga: "Banda de perfil anatómico con cantos suavizados por dentro para que se sientan cómodos durante todo el día.",
+  },
+  {
+    id: 7,
+    nombre: "Aretes Piedra púrpura",
+    precio: 1100,
+    categoria: "aretes",
+    tipoTalla: "cierre",
+    tallasDisponibles: ["Poste Clásico", "Gancho Francés"],
+    material: "oro-amarillo",
+    imagen: imgProducto4,
+    imagenSecundaria: null,
+    alt: "Aretes piedra purpura",
+    metal: "Oro amarillo de 18 kilates fundido en crisol",
+    piedra: "Amatista púrpura en engaste de caja envolvente",
+    grabado: "Contraste oficial del taller en el pasador",
+    tiempo: "Listo para retirar en tienda",
+    descripcionLarga: "Elegancia señorial para lucir de noche. El oro abraza la piedra por completo para protegerla de golpes y roces.",
+  },
+  {
+    id: 8,
+    nombre: "Aros de Matrimonio Nupcias",
+    precio: 280,
+    categoria: "aros",
+    tipoTalla: "duo",
+    tallasDisponibles: ["Tallas a medida para dama y caballero"],
+    material: "oro-amarillo",
+    imagen: imgProducto5,
+    imagenSecundaria: imgProducto51,
+    alt: "Aros de Matrimonio",
+    metal: "Oro amarillo de 18k pulido tradicional",
+    piedra: "Liso clásico de media caña",
+    grabado: "Nombres y fecha de boda caligrafiados a mano en el interior",
+    tiempo: "3 a 4 días con prueba de medida previa",
+    descripcionLarga: "La argolla matrimonial tradicional de toda la vida: gruesa, resistente y forjada para acompañar a una pareja durante décadas.",
+  },
+];
+---
+
+<section id="catalogo-productos" class="border-b border-borde/20 bg-fondo py-10 sm:py-16">
+  <Contenedor>
+    <!-- 1. Barra de filtros rápidos con miniaturas circulares -->
+    <div class="mb-10 border-b border-borde/20 pb-8" data-revelar>
+      <p class="text-[11px] font-semibold tracking-widest text-borde uppercase text-center sm:text-left mb-4">
+        Explorar por tipo de joya
+      </p>
+      <div class="flex items-center gap-6 sm:gap-8 overflow-x-auto pb-2 justify-start sm:justify-center no-scrollbar">
+        {
+          categoriasRapidas.map((cat) => (
+            <button
+              type="button"
+              data-filtro-categoria={cat.id}
+              class="boton-categoria-rapida group flex flex-col items-center gap-2 shrink-0 text-center focus-visible:outline-none cursor-pointer"
+            >
+              <div class="h-16 w-16 sm:h-20 sm:w-20 overflow-hidden rounded-full border border-borde/40 bg-superficie p-1 shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:border-borde">
+                <div class="h-full w-full overflow-hidden rounded-full bg-superficie">
+                  <Image
+                    src={cat.imagen}
+                    alt={cat.nombre}
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+              <span class="font-texto text-xs tracking-wider text-texto-suave group-hover:text-texto transition-colors">
+                {cat.nombre}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- 2. Contenedor principal con filtros técnicos y cuadrícula -->
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-start">
+      
+      <!-- Panel lateral de filtros -->
+      <aside class="lg:col-span-3 bg-superficie p-5 sm:p-6 borde-marca shadow-marca text-xs text-texto">
+        <details class="group lg:open lg:pointer-events-auto" open>
+          <summary class="flex cursor-pointer list-none items-center justify-between font-texto text-xs font-bold uppercase tracking-widest text-texto lg:cursor-default">
+            <span>Filtros y Orden</span>
+            <span class="lg:hidden text-borde text-sm group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+
+          <form id="formulario-filtros" class="mt-6 space-y-6 pt-4 border-t border-borde/20">
+            <!-- Ordenación -->
+            <div>
+              <p class="font-bold tracking-wider text-borde uppercase mb-3">
+                ORDENAR POR
+              </p>
+              <div class="space-y-2 text-texto-suave font-medium">
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-texto">
+                  <input type="radio" name="orden" value="recomendado" checked class="accent-borde" />
+                  <span>Recomendado</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-texto">
+                  <input type="radio" name="orden" value="precio-desc" class="accent-borde" />
+                  <span>Precio descendente</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-texto">
+                  <input type="radio" name="orden" value="precio-asc" class="accent-borde" />
+                  <span>Precio ascendente</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Material -->
+            <div class="border-t border-borde/20 pt-5">
+              <p class="font-bold tracking-wider text-borde uppercase mb-3">
+                MATERIAL
+              </p>
+              <div class="space-y-2 text-texto-suave">
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-texto">
+                  <input type="checkbox" name="material" value="oro-amarillo" class="accent-borde" />
+                  <span>Oro Amarillo 18k</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-texto">
+                  <input type="checkbox" name="material" value="oro-blanco" class="accent-borde" />
+                  <span>Oro Blanco 18k</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-texto">
+                  <input type="checkbox" name="material" value="plata" class="accent-borde" />
+                  <span>Plata Legítima 625</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Rango de precio -->
+            <div class="border-t border-borde/20 pt-5">
+              <p class="font-bold tracking-wider text-borde uppercase mb-3">
+                RANGO DE PRECIO
+              </p>
+              <div class="space-y-2 text-texto-suave">
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-texto">
+                  <input type="checkbox" name="rango" value="menor-300" class="accent-borde" />
+                  <span>Menos de $ 300</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-texto">
+                  <input type="checkbox" name="rango" value="300-1000" class="accent-borde" />
+                  <span>$ 300 - $ 1.000</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer hover:text-texto">
+                  <input type="checkbox" name="rango" value="mayor-1000" class="accent-borde" />
+                  <span>Más de $ 1.000</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="border-t border-borde/20 pt-4">
+              <button
+                type="reset"
+                id="btn-limpiar-filtros"
+                class="w-full text-center text-xs font-semibold uppercase tracking-wider text-borde hover:underline pt-1 cursor-pointer"
+              >
+                Limpiar filtros
+              </button>
+            </div>
+          </form>
+        </details>
+      </aside>
+
+      <!-- Cuadrícula de productos -->
+      <main class="lg:col-span-9">
+        <div class="flex items-center justify-between mb-6 pb-2 border-b border-borde/20">
+          <p class="text-xs text-texto-suave">
+            Mostrando <strong id="contador-productos">{productosCatalogo.length}</strong> piezas de joyería artesanal
+          </p>
+        </div>
+
+        <div id="contenedor-productos" class="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3">
+          {
+            productosCatalogo.map((prod) => (
+              <div
+                class="tarjeta-producto group relative flex flex-col bg-superficie borde-marca overflow-hidden shadow-marca transition-all duration-300 hover:shadow-lg cursor-pointer select-none"
+                data-id={prod.id}
+                data-precio={prod.precio}
+                data-material={prod.material}
+                data-categoria={prod.categoria}
+                data-nombre={prod.nombre}
+                data-metal={prod.metal}
+                data-piedra={prod.piedra}
+                data-grabado={prod.grabado}
+                data-tiempo={prod.tiempo}
+                data-descripcion={prod.descripcionLarga}
+                data-tipo-talla={prod.tipoTalla}
+                data-tallas={JSON.stringify(prod.tallasDisponibles)}
+                tabindex="0"
+                role="button"
+                aria-label={`Ver detalles de ${prod.nombre}`}
+              >
+                <!-- Botón de corazón para agregar a favoritos -->
+                <button
+                  type="button"
+                  aria-label={`Favorito ${prod.nombre}`}
+                  title="Guardar en favoritos"
+                  class="btn-corazon-favorito absolute top-2.5 right-2.5 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-fondo/85 backdrop-blur-xs border border-borde/30 text-texto-suave hover:text-borde hover:scale-110 transition-all cursor-pointer shadow-xs focus-visible:outline-none"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="svg-corazon h-4 w-4 transition-colors"
+                  >
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  </svg>
+                </button>
+
+                <!-- Contenedor cuadrado estricto con efecto carrusel hover -->
+                <div class="relative aspect-square w-full overflow-hidden bg-fondo/50 p-2 sm:p-3 flex items-center justify-center">
+                  <!-- Imagen principal -->
+                  <Image
+                    src={prod.imagen}
+                    alt={prod.alt}
+                    class:list={[
+                      "h-full w-full object-cover object-center transition-all duration-500 imagen-tarjeta-principal",
+                      prod.imagenSecundaria ? "group-hover:opacity-0" : "group-hover:scale-105"
+                    ]}
+                  />
+
+                  <!-- Imagen secundaria para carrusel en hover (si existe) -->
+                  {prod.imagenSecundaria && (
+                    <Image
+                      src={prod.imagenSecundaria}
+                      alt={`${prod.alt} - Vista alterna`}
+                      class="absolute inset-0 h-full w-full object-cover object-center p-2 sm:p-3 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    />
+                  )}
+
+                  {/* Indicador de 2 fotos para piezas con carrusel */}
+                  {prod.imagenSecundaria && (
+                    <div class="absolute bottom-2.5 right-2.5 flex gap-1 z-10 bg-fondo/70 backdrop-blur-xs px-1.5 py-0.5 rounded-full border border-borde/20">
+                      <span class="h-1 w-1 rounded-full bg-texto"></span>
+                      <span class="h-1 w-1 rounded-full bg-texto-suave/50"></span>
+                    </div>
+                  )}
+                </div>
+
+                <!-- Bloque de información -->
+                <div class="flex flex-col flex-1 justify-between p-3.5 bg-superficie">
+                  <div>
+                    <h3 class="font-texto text-xs sm:text-sm font-medium text-texto line-clamp-2 leading-snug group-hover:text-borde transition-colors">
+                      {prod.nombre}
+                    </h3>
+                  </div>
+
+                  <!-- Precio y botón Comprar -->
+                  <div class="mt-3 flex items-center justify-between border-t border-borde/15 pt-2">
+                    <span class="font-texto text-xs sm:text-sm font-bold text-texto">
+                      $ {prod.precio.toLocaleString()}
+                    </span>
+                    <span class="text-[11px] font-bold text-borde uppercase tracking-wider group-hover:underline">
+                      Comprar &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <div id="sin-resultados" class="hidden py-16 text-center text-texto-suave">
+          <p class="font-titulos text-xl font-bold text-texto">No se encontraron piezas</p>
+          <p class="mt-2 text-xs">Intenta desmarcar algunos filtros para ver más opciones.</p>
+        </div>
+      </main>
+    </div>
+  </Contenedor>
+
+  <!-- FICHA TÉCNICA Y PANTALLA DE COMPRA INTERACTIVA -->
+  <div
+    id="modal-especificaciones"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-3 sm:p-4 bg-marca/75 backdrop-blur-xs transition-opacity duration-300"
+  >
+    <div
+      id="modal-caja"
+      class="relative w-full max-w-2xl overflow-hidden rounded-marca borde-marca bg-superficie shadow-2xl transition-transform duration-300 scale-95"
+    >
+      <!-- Botón de cerrar -->
+      <button
+        type="button"
+        id="btn-cerrar-modal"
+        aria-label="Cerrar detalles"
+        class="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-fondo text-texto hover:text-borde border border-borde/30 transition-colors cursor-pointer"
+      >
+        <span class="text-xl leading-none">&times;</span>
+      </button>
+
+      <div class="max-h-[88vh] overflow-y-auto p-5 sm:p-8 text-texto">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
+          
+          <!-- Foto de la joya -->
+          <div class="sm:col-span-5 aspect-square bg-fondo/80 rounded-marca border border-borde/20 p-3 sm:p-4 flex items-center justify-center overflow-hidden">
+            <img
+              id="modal-img"
+              src=""
+              alt=""
+              class="h-full w-full object-contain"
+            />
+          </div>
+
+          <!-- Información de taller -->
+          <div class="sm:col-span-7 flex flex-col">
+            <p class="text-[10px] font-semibold tracking-widest text-borde uppercase">
+              TALLER MARCELO · PIEZA ARTESANAL
+            </p>
+            <h3 id="modal-titulo" class="mt-1 font-titulos text-2xl sm:text-3xl font-bold text-texto leading-tight"></h3>
+            <p id="modal-precio" class="mt-1.5 font-texto text-xl font-bold text-texto"></p>
+
+            <p id="modal-descripcion" class="mt-2.5 text-xs leading-relaxed text-texto-suave"></p>
+
+            <!-- SELECTOR INTERACTIVO DE TALLAS -->
+            <div class="mt-4 border-t border-borde/20 pt-3">
+              <div class="flex items-center justify-between mb-2">
+                <span id="modal-label-talla" class="font-bold text-xs text-texto">
+                  Elige tu medida o talla:
+                </span>
+                <span id="modal-talla-seleccionada" class="text-[11px] font-bold text-borde">
+                  (Selecciona una)
+                </span>
+              </div>
+
+              <div id="modal-contenedor-tallas" class="flex flex-wrap gap-1.5">
+                <!-- Se llena con JS según la joya -->
+              </div>
+            </div>
+
+            <!-- NOTAS DEL ARTESANO -->
+            <div class="mt-4 space-y-2 border-t border-borde/20 pt-3 text-xs font-texto text-texto-suave">
+              <div>
+                <strong class="text-texto font-semibold">Metal y pureza:</strong>
+                <span id="modal-metal" class="ml-1"></span>
+              </div>
+              <div>
+                <strong class="text-texto font-semibold">Engaste y piedras:</strong>
+                <span id="modal-piedra" class="ml-1"></span>
+              </div>
+              <div>
+                <strong class="text-texto font-semibold">Personalización:</strong>
+                <span id="modal-grabado" class="ml-1"></span>
+              </div>
+              <div>
+                <strong class="text-texto font-semibold">Tiempo en taller:</strong>
+                <span id="modal-tiempo" class="ml-1"></span>
+              </div>
+            </div>
+
+            <!-- BOTONES DE COMPRA DIRECTA -->
+            <div class="mt-6 flex flex-col sm:flex-row gap-2.5 pt-3 border-t border-borde/20">
+              <a
+                id="modal-btn-whatsapp"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 text-center rounded-marca bg-[#25D366] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:opacity-90 transition cursor-pointer"
+              >
+                Comprar por WhatsApp &rarr;
+              </a>
+              <a
+                href="/contacto"
+                class="text-center rounded-marca bg-marca px-4 py-3 text-xs font-bold uppercase tracking-wider text-marca-contraste hover:opacity-90 transition"
+              >
+                Visitar taller
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // LÓGICA DE FAVORITOS, FILTROS, ORDENACIÓN Y MODAL INTERACTIVO
+  const STORAGE_KEY = "marcelo_joyeria_favoritos";
+
+  interface ItemFavorito {
+    id: string;
+    nombre: string;
+    precio: string;
+    imagen: string;
+  }
+
+  const obtenerFavoritos = (): ItemFavorito[] => {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      return data ? JSON.parse(data) : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const guardarFavoritos = (favs: ItemFavorito[]) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(favs));
+    } catch {}
+    sincronizarCorazones();
+  };
+
+  const sincronizarCorazones = () => {
+    const favs = obtenerFavoritos();
+    const idsFavoritos = new Set(favs.map((f) => f.id));
+
+    document.querySelectorAll<HTMLElement>(".tarjeta-producto").forEach((tarjeta) => {
+      const id = tarjeta.dataset.id || "";
+      const btnCorazon = tarjeta.querySelector<HTMLButtonElement>(".btn-corazon-favorito");
+      const svgCorazon = btnCorazon?.querySelector<SVGElement>(".svg-corazon");
+
+      if (btnCorazon && svgCorazon) {
+        if (idsFavoritos.has(id)) {
+          btnCorazon.classList.remove("text-texto-suave");
+          btnCorazon.classList.add("text-borde", "border-borde");
+          svgCorazon.setAttribute("fill", "currentColor");
+        } else {
+          btnCorazon.classList.remove("text-borde", "border-borde");
+          btnCorazon.classList.add("text-texto-suave");
+          svgCorazon.setAttribute("fill", "none");
+        }
+      }
+    });
+  };
+
+  // Elementos del Modal
+  const modal = document.getElementById("modal-especificaciones");
+  const modalCaja = document.getElementById("modal-caja");
+  const btnCerrarModal = document.getElementById("btn-cerrar-modal");
+  const modalImg = document.getElementById("modal-img") as HTMLImageElement | null;
+  const modalTitulo = document.getElementById("modal-titulo");
+  const modalPrecio = document.getElementById("modal-precio");
+  const modalDescripcion = document.getElementById("modal-descripcion");
+  const modalMetal = document.getElementById("modal-metal");
+  const modalPiedra = document.getElementById("modal-piedra");
+  const modalGrabado = document.getElementById("modal-grabado");
+  const modalTiempo = document.getElementById("modal-tiempo");
+  const modalLabelTalla = document.getElementById("modal-label-talla");
+  const modalTallaSeleccionada = document.getElementById("modal-talla-seleccionada");
+  const modalContenedorTallas = document.getElementById("modal-contenedor-tallas");
+  const modalBtnWhatsApp = document.getElementById("modal-btn-whatsapp") as HTMLAnchorElement | null;
+
+  let categoriaActiva = "todos";
+  let tallaElegida = "";
+  let nombrePiezaActual = "";
+  let precioPiezaActual = "";
+
+  const actualizarEnlaceWhatsApp = () => {
+    if (!modalBtnWhatsApp) return;
+    const textoTalla = tallaElegida ? ` en talla/medida: ${tallaElegida}` : "";
+    const mensaje = encodeURIComponent(
+      `Hola Joyería Marcelo, me interesa comprar la pieza "${nombrePiezaActual}" ($ ${precioPiezaActual})${textoTalla}. ¿Tienen disponibilidad en taller?`
+    );
+    modalBtnWhatsApp.href = `https://wa.me/593995091288?text=${mensaje}`;
+  };
+
+  const abrirModal = (tarjeta: HTMLElement) => {
+    if (!modal || !modalCaja) return;
+
+    nombrePiezaActual = tarjeta.dataset.nombre || "";
+    precioPiezaActual = tarjeta.dataset.precio || "";
+    const metal = tarjeta.dataset.metal || "";
+    const piedra = tarjeta.dataset.piedra || "";
+    const grabado = tarjeta.dataset.grabado || "";
+    const tiempo = tarjeta.dataset.tiempo || "";
+    const descripcion = tarjeta.dataset.descripcion || "";
+    const tipoTalla = tarjeta.dataset.tipoTalla || "anillo";
+
+    let tallas: string[] = [];
+    try {
+      tallas = JSON.parse(tarjeta.dataset.tallas || "[]");
+    } catch {
+      tallas = ["A medida"];
+    }
+
+    const imgElement = tarjeta.querySelector<HTMLImageElement>(".imagen-tarjeta-principal");
+    const srcImg = imgElement?.src || "";
+
+    if (modalTitulo) modalTitulo.textContent = nombrePiezaActual;
+    if (modalPrecio) modalPrecio.textContent = `$ ${parseFloat(precioPiezaActual).toLocaleString()}`;
+    if (modalDescripcion) modalDescripcion.textContent = descripcion;
+    if (modalMetal) modalMetal.textContent = metal;
+    if (modalPiedra) modalPiedra.textContent = piedra;
+    if (modalGrabado) modalGrabado.textContent = grabado;
+    if (modalTiempo) modalTiempo.textContent = tiempo;
+    if (modalImg) {
+      modalImg.src = srcImg;
+      modalImg.alt = nombrePiezaActual;
+    }
+
+    if (modalLabelTalla) {
+      if (tipoTalla === "longitud") modalLabelTalla.textContent = "Elige la longitud de cadena:";
+      else if (tipoTalla === "cierre") modalLabelTalla.textContent = "Elige el tipo de broche o tuerca:";
+      else if (tipoTalla === "duo") modalLabelTalla.textContent = "Medidas matrimoniales:";
+      else modalLabelTalla.textContent = "Elige tu medida de anillo:";
+    }
+
+    if (modalContenedorTallas) {
+      modalContenedorTallas.innerHTML = "";
+      tallaElegida = tallas[0] || "A medida";
+
+      if (modalTallaSeleccionada) {
+        modalTallaSeleccionada.textContent = `Talla: ${tallaElegida}`;
+      }
+
+      tallas.forEach((talla, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = talla;
+        btn.className = `px-3 py-1.5 text-xs font-semibold rounded-marca border transition-all cursor-pointer ${
+          index === 0
+            ? "bg-marca text-marca-contraste border-borde shadow-xs"
+            : "bg-fondo text-texto border-borde/40 hover:border-borde"
+        }`;
+
+        btn.addEventListener("click", () => {
+          tallaElegida = talla;
+          if (modalTallaSeleccionada) {
+            modalTallaSeleccionada.textContent = `Talla: ${tallaElegida}`;
+          }
+
+          modalContenedorTallas.querySelectorAll("button").forEach((b) => {
+            b.className = "px-3 py-1.5 text-xs font-semibold rounded-marca border transition-all cursor-pointer bg-fondo text-texto border-borde/40 hover:border-borde";
+          });
+          btn.className = "px-3 py-1.5 text-xs font-semibold rounded-marca border transition-all cursor-pointer bg-marca text-marca-contraste border-borde shadow-xs";
+
+          actualizarEnlaceWhatsApp();
+        });
+
+        modalContenedorTallas.appendChild(btn);
+      });
+    }
+
+    actualizarEnlaceWhatsApp();
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => {
+      modalCaja.classList.remove("scale-95");
+      modalCaja.classList.add("scale-100");
+    }, 10);
+  };
+
+  const cerrarModal = () => {
+    if (!modal || !modalCaja) return;
+    modalCaja.classList.remove("scale-100");
+    modalCaja.classList.add("scale-95");
+    setTimeout(() => {
+      modal.classList.remove("flex");
+      modal.classList.add("hidden");
+      document.body.style.overflow = "";
+    }, 150);
+  };
+
+  // Eventos de clic en tarjeta y botón de corazón
+  const tarjetas = document.querySelectorAll<HTMLElement>(".tarjeta-producto");
+  tarjetas.forEach((tarjeta) => {
+    tarjeta.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement;
+      const botonCorazon = target.closest(".btn-corazon-favorito");
+
+      // Si hace clic en el corazón, alternar favorito sin abrir el modal
+      if (botonCorazon) {
+        e.stopPropagation();
+        const id = tarjeta.dataset.id || "";
+        const nombre = tarjeta.dataset.nombre || "";
+        const precio = tarjeta.dataset.precio || "";
+        const img = tarjeta.querySelector<HTMLImageElement>(".imagen-tarjeta-principal")?.src || "";
+
+        let favs = obtenerFavoritos();
+        const yaExiste = favs.some((f) => f.id === id);
+
+        if (yaExiste) {
+          favs = favs.filter((f) => f.id !== id);
+        } else {
+          favs.push({ id, nombre, precio, imagen: img });
+        }
+
+        guardarFavoritos(favs);
+        return;
+      }
+
+      // Si hace clic en cualquier otra parte, abrir modal
+      abrirModal(tarjeta);
+    });
+
+    tarjeta.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        abrirModal(tarjeta);
+      }
+    });
+  });
+
+  btnCerrarModal?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    cerrarModal();
+  });
+
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) cerrarModal();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+      cerrarModal();
+    }
+  });
+
+  // Filtros
+  const formFiltros = document.getElementById("formulario-filtros") as HTMLFormElement | null;
+  const contenedor = document.getElementById("contenedor-productos");
+  const contador = document.getElementById("contador-productos");
+  const sinResultados = document.getElementById("sin-resultados");
+  const botonesCategoria = document.querySelectorAll<HTMLButtonElement>(".boton-categoria-rapida");
+  const btnLimpiar = document.getElementById("btn-limpiar-filtros");
+
+  const aplicarFiltros = () => {
+    if (!formFiltros || !contenedor) return;
+
+    const formData = new FormData(formFiltros);
+    const orden = formData.get("orden") as string;
+    const materialesSeleccionados = formData.getAll("material") as string[];
+    const rangosSeleccionados = formData.getAll("rango") as string[];
+
+    const arrayTarjetas = Array.from(contenedor.querySelectorAll<HTMLElement>(".tarjeta-producto"));
+
+    let visibles = 0;
+
+    arrayTarjetas.forEach((tarjeta) => {
+      const precio = parseFloat(tarjeta.dataset.precio || "0");
+      const material = tarjeta.dataset.material || "";
+      const categoria = tarjeta.dataset.categoria || "";
+
+      const coincideCategoria = categoriaActiva === "todos" || categoria === categoriaActiva;
+      const coincideMaterial =
+        materialesSeleccionados.length === 0 || materialesSeleccionados.includes(material);
+
+      let coincidePrecio = rangosSeleccionados.length === 0;
+      if (!coincidePrecio) {
+        if (rangosSeleccionados.includes("menor-300") && precio < 300) coincidePrecio = true;
+        if (rangosSeleccionados.includes("300-1000") && precio >= 300 && precio <= 1000) coincidePrecio = true;
+        if (rangosSeleccionados.includes("mayor-1000") && precio > 1000) coincidePrecio = true;
+      }
+
+      if (coincideCategoria && coincideMaterial && coincidePrecio) {
+        tarjeta.style.display = "flex";
+        visibles++;
+      } else {
+        tarjeta.style.display = "none";
+      }
+    });
+
+    arrayTarjetas.sort((a, b) => {
+      const precioA = parseFloat(a.dataset.precio || "0");
+      const precioB = parseFloat(b.dataset.precio || "0");
+      const idA = parseInt(a.dataset.id || "0");
+      const idB = parseInt(b.dataset.id || "0");
+
+      if (orden === "precio-asc") return precioA - precioB;
+      if (orden === "precio-desc") return precioB - precioA;
+      return idA - idB;
+    });
+
+    arrayTarjetas.forEach((tarjeta) => contenedor.appendChild(tarjeta));
+
+    if (contador) contador.textContent = visibles.toString();
+    if (sinResultados) {
+      if (visibles === 0) sinResultados.classList.remove("hidden");
+      else sinResultados.classList.add("hidden");
+    }
+  };
+
+  formFiltros?.addEventListener("change", aplicarFiltros);
+
+  btnLimpiar?.addEventListener("click", () => {
+    setTimeout(() => {
+      categoriaActiva = "todos";
+      aplicarFiltros();
+    }, 10);
+  });
+
+  botonesCategoria.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      categoriaActiva = btn.dataset.filtroCategoria || "todos";
+      aplicarFiltros();
+    });
+  });
+
+  // Inicializar estado de corazones al cargar
+  sincronizarCorazones();
+</script>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>

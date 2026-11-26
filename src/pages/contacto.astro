@@ -1,0 +1,34 @@
+---
+/*
+  Página Contacto (ruta "/contacto").
+  Una página solo importa el Layout y ordena las secciones.
+*/
+import Layout from "../layouts/Layout.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+import CabeceraContacto from "../components/contacto/CabeceraContacto.astro";
+import FormularioCitas from "../components/contacto/FormularioCitas.astro";
+import DatosLocalMapa from "../components/contacto/DatosLocalMapa.astro";
+import { sitio } from "../datos/sitio";
+---
+
+<Layout title={`CONTACTO | ${sitio.nombre}`}>
+  <!-- 1. Cabecera editorial -->
+  <CabeceraContacto />
+
+  <!-- 2. Sección principal: Formulario a la izquierda y Datos/Mapa a la derecha -->
+  <section class="border-b border-borde/20 bg-fondo py-12 sm:py-16 md:py-20">
+    <Contenedor>
+      <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Columna izquierda: Formulario de citas (7 columnas en desktop) -->
+        <div class="lg:col-span-7">
+          <FormularioCitas />
+        </div>
+
+        <!-- Columna derecha: Datos del local, botón de WhatsApp y Mapa (5 columnas en desktop) -->
+        <div class="lg:col-span-5">
+          <DatosLocalMapa />
+        </div>
+      </div>
+    </Contenedor>
+  </section>
+</Layout>
