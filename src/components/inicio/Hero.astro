@@ -13,11 +13,12 @@ import Boton from "../ui/Boton.astro";
   <!-- Video a pantalla completa de fondo -->
   <div class="absolute inset-0 z-0">
     <video autoplay muted loop playsinline class="h-full w-full object-cover object-center">
-      <source src="@/imagenes/inicio.mp4" type="video/mp4" />
+      <source src="/inicio.mp4" type="video/mp4" />
     </video>
-    <!-- Filtro sutil para garantizar legibilidad del texto en cualquier monitor -->
-    <div class="absolute inset-0 bg-marca/50 sm:bg-marca/40"></div>
   </div>
+
+  <!-- Filtro sutil para garantizar legibilidad del texto en cualquier monitor -->
+  <div class="absolute inset-0 bg-marca/50 sm:bg-marca/40"></div>
 
   <!-- Contenido alineado al estilo de la referencia -->
   <Contenedor class="relative z-10 pt-36 pb-20 md:pt-44 md:pb-28">
