@@ -15,14 +15,16 @@ const checks = [
 
 <Seccion id="comprobacion" etiqueta="01" titulo="Comprobación del entorno">
   <ul class="grid gap-6 sm:grid-cols-2" data-revelar-cascada>
-    {checks.map((check, indice) => (
-      <li class="border-3 border-tinta bg-hueso-claro p-6 shadow-duro">
-        <p class="inline-block bg-acento px-2 font-mono text-xs font-bold">
-          {String(indice + 1).padStart(2, "0")}
-        </p>
-        <h3 class="mt-4 text-2xl font-bold">{check.nombre}</h3>
-        <p class="mt-2 text-gris-600">{check.detalle}</p>
-      </li>
-    ))}
+    {
+      checks.map((check, indice) => (
+        <li class="border-tinta bg-hueso-claro shadow-duro border-3 p-6">
+          <p class="bg-acento inline-block px-2 font-mono text-xs font-bold">
+            {String(indice + 1).padStart(2, "0")}
+          </p>
+          <h3 class="mt-4 text-2xl font-bold">{check.nombre}</h3>
+          <p class="text-gris-600 mt-2">{check.detalle}</p>
+        </li>
+      ))
+    }
   </ul>
 </Seccion>

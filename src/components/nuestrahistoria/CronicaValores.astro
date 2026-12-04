@@ -11,9 +11,13 @@ import imgJoyero from "@pack/imagenes/joyero.png";
   <Contenedor>
     <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-16">
       <!-- Columna izquierda: Fotografía del joyero -->
-      <div class="order-2 md:order-1 flex justify-center" data-revelar>
-        <div class="group relative w-full overflow-hidden bg-superficie p-2.5 sm:p-3 borde-marca shadow-marca">
-          <div class="relative aspect-[4/5] sm:aspect-square md:aspect-[4/5] w-full overflow-hidden bg-fondo/50">
+      <div class="order-2 flex justify-center md:order-1" data-revelar>
+        <div
+          class="group relative w-full overflow-hidden bg-superficie p-2.5 shadow-marca borde-marca sm:p-3"
+        >
+          <div
+            class="relative aspect-[4/5] w-full overflow-hidden bg-fondo/50 sm:aspect-square md:aspect-[4/5]"
+          >
             <Image
               src={imgJoyero}
               alt="joyero original de taller marcelo"
@@ -24,19 +28,23 @@ import imgJoyero from "@pack/imagenes/joyero.png";
       </div>
 
       <!-- Columna derecha: Texto narrativo -->
-      <div class="order-1 md:order-2 flex flex-col items-start" data-revelar>
+      <div class="order-1 flex flex-col items-start md:order-2" data-revelar>
         <div class="flex items-center gap-3">
           <span class="h-0.5 w-6 bg-borde"></span>
-          <p class="text-xs sm:text-sm font-semibold tracking-[0.25em] text-borde uppercase">
+          <p class="text-xs font-semibold tracking-[0.25em] text-borde uppercase sm:text-sm">
             ORIGEN Y VALORES
           </p>
         </div>
 
-        <h2 class="mt-3 font-titulos text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-texto leading-tight">
+        <h2
+          class="mt-3 font-titulos text-3xl leading-tight font-bold tracking-tight text-texto sm:text-4xl md:text-5xl"
+        >
           Una historia que nace de la pasión
         </h2>
 
-        <div class="mt-4 space-y-3 font-texto text-sm sm:text-base leading-relaxed text-texto-suave">
+        <div
+          class="mt-4 space-y-3 font-texto text-sm leading-relaxed text-texto-suave sm:text-base"
+        >
           <p>
             Joyería y Relojería Marcelo nació en 1976 a partir de una convicción clara: dar vida a
             piezas auténticas concebidas desde el oficio de verdaderos maestros artesanos. Lo que
@@ -52,11 +60,13 @@ import imgJoyero from "@pack/imagenes/joyero.png";
           </p>
         </div>
 
-        <div class="mt-6 pt-4 border-t border-borde/20 w-full flex items-center justify-between text-xs sm:text-sm text-texto font-medium">
-          <span class="font-titulos text-base sm:text-lg font-bold tracking-wider text-borde">
+        <div
+          class="mt-6 flex w-full items-center justify-between border-t border-borde/20 pt-4 text-xs font-medium text-texto sm:text-sm"
+        >
+          <span class="font-titulos text-base font-bold tracking-wider text-borde sm:text-lg">
             Fundado en 1976
           </span>
-          <span class="tracking-widest uppercase text-texto-suave">Tradición Familiar</span>
+          <span class="tracking-widest text-texto-suave uppercase">Tradición Familiar</span>
         </div>
       </div>
     </div>
