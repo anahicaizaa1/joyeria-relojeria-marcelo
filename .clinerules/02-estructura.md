@@ -66,7 +66,7 @@ El `alt` es el del brief.
 ```astro
 ---
 import { Image } from "astro:assets";
-import foto from "@/images//foto.jpg";
+import foto from "/images/foto.jpg";
 ---
 
 <Image src={foto} alt="Texto alternativo del brief" class="rounded-marca" />
