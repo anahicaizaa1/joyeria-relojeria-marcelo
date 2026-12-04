@@ -22,7 +22,7 @@ Todo lo tuyo vive en la carpeta `pack/`. Para juntarlo, arrastra tu carpeta `pac
 | Brief (lo genera la IA) | `pack/brief.md` |
 | Prompts (los genera la IA) | `pack/prompts.md` |
 | Fuentes | `pack/fuentes/` |
-| Imágenes | `/images//` |
+| Imágenes | `@/imagenes//` |
 | Logo y SVG | `pack/logos/` |
 
 ## Comandos

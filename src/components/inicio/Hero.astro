@@ -5,7 +5,6 @@
 */
 import Contenedor from "../ui/Contenedor.astro";
 import Boton from "../ui/Boton.astro";
-import videoHero from "/images/inicio.mp4";
 ---
 
 <section
@@ -14,7 +13,7 @@ import videoHero from "/images/inicio.mp4";
   <!-- Video a pantalla completa de fondo -->
   <div class="absolute inset-0 z-0">
     <video autoplay muted loop playsinline class="h-full w-full object-cover object-center">
-      <source src={videoHero} type="video/mp4" />
+      <source src="@/imagenes/inicio.mp4" type="video/mp4" />
     </video>
     <!-- Filtro sutil para garantizar legibilidad del texto en cualquier monitor -->
     <div class="absolute inset-0 bg-marca/50 sm:bg-marca/40"></div>

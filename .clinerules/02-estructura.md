@@ -59,14 +59,14 @@ La primera sección de cada página lleva el `<h1>` de esa página (no uses `tit
 
 ## Imágenes
 
-Usa solo los archivos que el brief nombra, desde `/images//` o `pack/logos/` con el alias `@pack/`; si el archivo no existe, avisa y detente.
+Usa solo los archivos que el brief nombra, desde `@/imagenes//` o `pack/logos/` con el alias `@pack/`; si el archivo no existe, avisa y detente.
 No pongas `width` ni `height` en `<Image />`: Astro lee las medidas reales y así la foto no se deforma ni se recorta.
 El `alt` es el del brief.
 
 ```astro
 ---
 import { Image } from "astro:assets";
-import foto from "/images/foto.jpg";
+import foto from "@/imagenes/foto.jpg";
 ---
 
 <Image src={foto} alt="Texto alternativo del brief" class="rounded-marca" />
