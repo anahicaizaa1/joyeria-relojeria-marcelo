@@ -2,7 +2,7 @@
 /*
   Sección Reseñas & Garantía (Página Inicio).
   Incluye bloque de reseñas estilo Google con testimonios reales de clientes
-  y contenedor centrado de garantía y promesa de respaldo artesanal.
+  y enlace directo a la ficha de Google Maps para escribir nuevas opiniones.
 */
 import Contenedor from "../ui/Contenedor.astro";
 
@@ -18,7 +18,7 @@ const resenas = [
     nombre: "Jacqueline Barriga",
     inicial: "J",
     tiempo: "Hace 3 años",
-    comentario: "Hay una buena relación calidad _precio. Elaborados por maestros artesanos.",
+    comentario: "Hay una buena relación calidad-precio. Elaborados por maestros artesanos.",
   },
   {
     nombre: "Oscar Paredes",
@@ -75,7 +75,9 @@ const resenas = [
       </div>
 
       <a
-        href="/contacto"
+        href="https://maps.app.goo.gl/iyeGS5e1QBxWywny8"
+        target="_blank"
+        rel="noopener noreferrer"
         class="rounded-marca bg-marca px-5 py-2.5 font-texto text-xs font-semibold uppercase tracking-wider text-marca-contraste transition hover:opacity-90"
       >
         Escribir opinión

@@ -1,9 +1,8 @@
 ---
 /*
-  Formulario de Citas (Página Contacto).
-  Campos ordenados: Nombre completo, Correo electrónico, Teléfono,
-  Servicio de interés, Fecha preferida y Mensaje adicional.
-  Botón de envío "SOLICITAR CITA" en color marca con tipografía contrastada.
+  Formulario de Citas (Página Contacto) con envío directo en segundo plano.
+  - No abre programas externos: envía los datos directamente al correo de la joyería.
+  - Muestra un mensaje de confirmación elegante dentro de la misma tarjeta.
 */
 ---
 
@@ -21,17 +20,24 @@
     </p>
   </div>
 
-  <form
-    class="space-y-4 font-texto text-xs sm:text-sm"
-    onsubmit="event.preventDefault(); alert('¡Gracias! Nos pondremos en contacto contigo a la brevedad para confirmar tu cita.');"
-  >
+  <form id="formulario-citas" class="space-y-4 font-texto text-xs sm:text-sm">
+    <!-- Campos ocultos de configuración del correo -->
+    <input
+      type="hidden"
+      name="_subject"
+      value="Nueva solicitud de cita - Joyería y Relojería Marcelo"
+    />
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="_captcha" value="false" />
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
     <!-- Nombre -->
     <div>
       <label for="nombre" class="mb-1 block font-medium text-texto"> Nombre completo * </label>
       <input
         type="text"
         id="nombre"
-        name="nombre"
+        name="Nombre"
         required
         placeholder="Ej. Juan Pérez"
         class="w-full rounded-marca border border-borde/40 bg-fondo px-3.5 py-2.5 text-texto placeholder:text-texto-suave/50 focus:border-borde focus:outline-none"
@@ -47,7 +53,7 @@
           id="email"
           name="email"
           required
-          placeholder="tu@correo.com"
+          placeholder="tucorreo.com"
           class="w-full rounded-marca border border-borde/40 bg-fondo px-3.5 py-2.5 text-texto placeholder:text-texto-suave/50 focus:border-borde focus:outline-none"
         />
       </div>
@@ -57,7 +63,7 @@
         <input
           type="tel"
           id="telefono"
-          name="telefono"
+          name="Teléfono"
           required
           placeholder="+593 99..."
           class="w-full rounded-marca border border-borde/40 bg-fondo px-3.5 py-2.5 text-texto placeholder:text-texto-suave/50 focus:border-borde focus:outline-none"
@@ -73,15 +79,15 @@
         </label>
         <select
           id="servicio"
-          name="servicio"
+          name="Servicio"
           class="w-full rounded-marca border border-borde/40 bg-fondo px-3.5 py-2.5 text-texto focus:border-borde focus:outline-none"
         >
-          <option value="diseno-a-medida">Diseño de joya a medida</option>
-          <option value="reparacion-joyas">Reparación de joyas</option>
-          <option value="mantenimiento-reloj">Mantenimiento de reloj</option>
-          <option value="grabado">Grabado personalizado</option>
-          <option value="engaste">Engaste de piedras</option>
-          <option value="otro">Otra consulta</option>
+          <option value="Diseño de joya a medida">Diseño de joya a medida</option>
+          <option value="Reparación de joyas">Reparación de joyas</option>
+          <option value="Mantenimiento de reloj">Mantenimiento de reloj</option>
+          <option value="Grabado personalizado">Grabado personalizado</option>
+          <option value="Engaste de piedras">Engaste de piedras</option>
+          <option value="Otra consulta">Otra consulta</option>
         </select>
       </div>
 
@@ -90,7 +96,7 @@
         <input
           type="date"
           id="fecha"
-          name="fecha"
+          name="Fecha preferida"
           class="w-full rounded-marca border border-borde/40 bg-fondo px-3.5 py-2.5 text-texto focus:border-borde focus:outline-none"
         />
       </div>
@@ -103,21 +109,84 @@
       </label>
       <textarea
         id="mensaje"
-        name="mensaje"
+        name="Mensaje"
         rows="3"
         placeholder="Cuéntanos detalles sobre tu joya, reloj o el diseño que imaginas..."
         class="w-full resize-none rounded-marca border border-borde/40 bg-fondo px-3.5 py-2.5 text-texto placeholder:text-texto-suave/50 focus:border-borde focus:outline-none"
       ></textarea>
     </div>
 
+    <!-- Mensaje de confirmación en pantalla -->
+    <div
+      id="confirmacion-cita"
+      class="hidden rounded-marca border border-borde bg-fondo px-4 py-3.5 text-xs text-texto shadow-xs sm:text-sm"
+      role="status"
+      aria-live="polite"
+    >
+    </div>
+
     <!-- Botón de envío -->
     <div class="pt-2">
       <button
         type="submit"
-        class="w-full rounded-marca bg-marca px-6 py-3 font-texto text-xs font-bold tracking-widest text-marca-contraste uppercase shadow-marca transition borde-marca hover:opacity-90 sm:text-sm"
+        id="btn-enviar-cita"
+        class="w-full cursor-pointer rounded-marca bg-marca px-6 py-3 font-texto text-xs font-bold tracking-widest text-marca-contraste uppercase shadow-marca transition borde-marca hover:opacity-90 disabled:opacity-60 sm:text-sm"
       >
         SOLICITAR CITA &rarr;
       </button>
     </div>
   </form>
 </div>
+
+<script>
+  const CORREO_JOYERIA = "joyeria.marcelo@outlook.com"; // <-- Pon aquí el correo real de la joyería
+  const form = document.getElementById("formulario-citas") as HTMLFormElement | null;
+  const btnEnviar = document.getElementById("btn-enviar-cita") as HTMLButtonElement | null;
+  const cajaConfirmacion = document.getElementById("confirmacion-cita");
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!btnEnviar || !cajaConfirmacion) return;
+
+    const textoOriginal = btnEnviar.innerHTML;
+    btnEnviar.disabled = true;
+    btnEnviar.textContent = "ENVIANDO...";
+    cajaConfirmacion.classList.add("hidden");
+
+    const formData = new FormData(form);
+    const datosObjeto = Object.fromEntries(formData.entries());
+
+    try {
+      const respuesta = await fetch(`https://formsubmit.co/ajax/${CORREO_JOYERIA}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(datosObjeto),
+      });
+
+      const resultado = await respuesta.json();
+      cajaConfirmacion.classList.remove("hidden");
+
+      if (respuesta.ok && (resultado.success === "true" || resultado.success === true)) {
+        cajaConfirmacion.innerHTML =
+          `<p class="font-semibold text-texto">Tu correo ha sido enviado.</p>` +
+          `<p class="mt-0.5 text-texto-suave">Nos contactaremos contigo pronto para confirmar tu cita.</p>`;
+        form.reset();
+      } else {
+        cajaConfirmacion.innerHTML =
+          `<p class="font-semibold text-texto">Activa el correo primero.</p>` +
+          `<p class="mt-0.5 text-texto-suave">Revisa la bandeja de ${CORREO_JOYERIA} (o spam) y haz clic en "Activate Form".</p>`;
+      }
+    } catch {
+      cajaConfirmacion.classList.remove("hidden");
+      cajaConfirmacion.innerHTML =
+        `<p class="font-semibold text-texto">No se pudo conectar desde localhost.</p>` +
+        `<p class="mt-0.5 text-texto-suave">Verifica que tengas internet o desactiva un bloqueador de anuncios (AdBlock/Brave) que esté bloqueando formsubmit.co.</p>`;
+    } finally {
+      btnEnviar.disabled = false;
+      btnEnviar.innerHTML = textoOriginal;
+    }
+  });
+</script>

@@ -9,9 +9,9 @@ export const sitio = {
   nombre: "JOYERIA Y RELOJERIA MARCELO",
   descripcion:
     "Joyería y relojería artesanal: creamos piezas únicas y personalizadas en oro y plata con la maestría y precisión de la orfebrería tradicional.",
-  correo: "joyeriamarcelo@outlook.com",
+  correo: "joyeria.marcelo@outlook.com",
   telefono: "+593 995091288",
-  direccion: "Av. Gran colombia y Antonio de Elialde",
+  direccion: "Av. Gran colombia y Antonio de Elizalde",
   mapsUrl: "https://maps.app.goo.gl/E9efgXHVcBquMmys6",
   horarios: {
     semana: "Lunes a Viernes: 8:30 a 18:00",
@@ -54,3 +54,6 @@ export const redes = [
     href: "https://www.instagram.com/joyeria_marcelo_ec/",
   },
 ];
+export const maps = {
+  mapsUrl: "https://maps.app.goo.gl/iyeGS5e1QBxWywny8",
+};

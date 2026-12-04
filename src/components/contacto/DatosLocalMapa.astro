@@ -107,7 +107,9 @@ import { sitio } from "../../datos/sitio";
     <!-- Botón directo WhatsApp -->
     <div class="mt-6">
       <a
-        href="https://wa.me/593995091288"
+        href={`https://wa.me/593995091288?text=${encodeURIComponent(
+          "Hola Joyería y Relojería Marcelo, me gustaría recibir asesoría sobre sus joyas, relojes o agendar una visita a su taller.",
+        )}`}
         target="_blank"
         rel="noopener noreferrer"
         class="text-white inline-flex w-full items-center justify-center gap-2 rounded-marca bg-[#25D366] px-5 py-3 font-texto text-xs font-bold tracking-wider uppercase shadow-sm transition hover:opacity-90 sm:text-sm"
@@ -134,18 +136,34 @@ import { sitio } from "../../datos/sitio";
     </div>
   </div>
 
-  <!-- Mapa interactivo embebido -->
+  <!-- Mapa interactivo clicable en toda su superficie -->
   <div
-    class="h-64 w-full overflow-hidden rounded-marca bg-superficie shadow-marca borde-marca sm:h-72"
+    class="group relative h-64 w-full overflow-hidden rounded-marca bg-superficie shadow-marca borde-marca sm:h-72"
   >
+    <!-- Enlace invisible que cubre todo el cuadro y abre la ficha exacta -->
+    <a
+      href="https://maps.app.goo.gl/iyeGS5e1QBxWywny8"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Abrir ubicación de Joyería y Relojería Marcelo en Google Maps"
+      class="group-hover:bg-black/5 absolute inset-0 z-10 flex items-end justify-end p-3 transition-colors"
+    >
+      <span
+        class="rounded-marca border border-borde/40 bg-superficie/95 px-3 py-1.5 font-texto text-[11px] font-semibold tracking-wider text-texto uppercase shadow-sm backdrop-blur-xs transition-colors group-hover:border-borde group-hover:bg-marca group-hover:text-marca-contraste"
+      >
+        Abrir en Google Maps &nearr;
+      </span>
+    </a>
+
     <iframe
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.791557007797!2d-78.498!3d-0.218!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwMTMnMDQuOCJTIDc4wrAyOSc1Mi44Ilc!5e0!3m2!1ses!2sec!4v1700000000000!5m2!1ses!2sec"
+      src="https://maps.google.com/maps?q=Joyer%C3%ADa%20y%20Relojer%C3%ADa%20Marcelo,%20Av.%20Gran%20Colombia%20y%20Antonio%20de%20Elizalde,%20Quito&t=&z=17&ie=UTF8&iwloc=&output=embed"
       width="100%"
       height="100%"
       style="border:0;"
-      allowfullscreen=""
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
+      tabindex="-1"
+      class="pointer-events-none h-full w-full"
       title="Ubicación de Joyería y Relojería Marcelo en Quito"></iframe>
   </div>
 </div>
