@@ -14,19 +14,21 @@ import imgPersonalizado from "@pack/imagenes/personalizado.png";
 
 <section class="border-b border-borde/20 bg-fondo py-14 sm:py-20">
   <Contenedor>
-    <div class="group relative overflow-hidden bg-superficie borde-marca shadow-marca" data-revelar>
+    <div class="group relative overflow-hidden bg-superficie shadow-marca borde-marca" data-revelar>
       <div class="grid grid-cols-1 items-center md:grid-cols-2">
         <!-- Columna de texto y acción -->
         <div class="flex flex-col items-start p-6 sm:p-10 lg:p-12">
-          <p class="text-xs sm:text-sm font-semibold tracking-[0.25em] text-borde uppercase">
+          <p class="text-xs font-semibold tracking-[0.25em] text-borde uppercase sm:text-sm">
             SERVICIO EXCLUSIVO
           </p>
 
-          <h2 class="mt-3 font-titulos text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-texto leading-tight">
+          <h2
+            class="mt-3 font-titulos text-3xl leading-tight font-bold tracking-tight text-texto sm:text-4xl md:text-5xl"
+          >
             Diseña tu joya a medida
           </h2>
 
-          <p class="mt-4 text-sm sm:text-base leading-relaxed text-texto-suave">
+          <p class="mt-4 text-sm leading-relaxed text-texto-suave sm:text-base">
             Convierte tus ideas en una pieza única. Nuestro equipo de artesanos te acompaña en todo
             el proceso, desde el diseño hasta la creación.
           </p>
@@ -37,7 +39,9 @@ import imgPersonalizado from "@pack/imagenes/personalizado.png";
         </div>
 
         <!-- Columna de imagen -->
-        <div class="relative h-64 sm:h-80 md:h-full min-h-[260px] md:min-h-[360px] w-full overflow-hidden bg-fondo/40">
+        <div
+          class="relative h-64 min-h-[260px] w-full overflow-hidden bg-fondo/40 sm:h-80 md:h-full md:min-h-[360px]"
+        >
           <Image
             src={imgPersonalizado}
             alt="agendar ccita"

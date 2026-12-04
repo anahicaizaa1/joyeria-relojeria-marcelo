@@ -46,28 +46,30 @@ const categorias = [
 <section class="border-b border-borde/20 bg-fondo py-10 sm:py-14">
   <Contenedor>
     <div
-      class="flex items-center justify-start gap-6 overflow-x-auto pb-4 pt-2 no-scrollbar sm:justify-center sm:gap-10 sm:pb-0 md:gap-14"
+      class="no-scrollbar flex items-center justify-start gap-6 overflow-x-auto pt-2 pb-4 sm:justify-center sm:gap-10 sm:pb-0 md:gap-14"
       data-revelar-cascada
     >
-      {categorias.map((cat) => (
-        <a
-          href={cat.href}
-          class="group flex flex-col items-center gap-3 text-center transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-borde"
-        >
-          <div class="relative h-20 w-20 overflow-hidden rounded-full borde-marca bg-superficie p-1 shadow-marca transition-all duration-300 group-hover:border-borde group-hover:shadow-lg sm:h-24 sm:w-24 md:h-28 md:w-28">
-            <div class="h-full w-full overflow-hidden rounded-full bg-superficie">
-              <Image
-                src={cat.imagen}
-                alt={cat.alt}
-                class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
-              />
+      {
+        categorias.map((cat) => (
+          <a
+            href={cat.href}
+            class="group flex flex-col items-center gap-3 text-center transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-borde"
+          >
+            <div class="relative h-20 w-20 overflow-hidden rounded-full bg-superficie p-1 shadow-marca transition-all duration-300 borde-marca group-hover:border-borde group-hover:shadow-lg sm:h-24 sm:w-24 md:h-28 md:w-28">
+              <div class="h-full w-full overflow-hidden rounded-full bg-superficie">
+                <Image
+                  src={cat.imagen}
+                  alt={cat.alt}
+                  class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
+                />
+              </div>
             </div>
-          </div>
-          <span class="font-texto text-xs sm:text-sm font-medium tracking-wider text-texto transition-colors group-hover:text-borde uppercase">
-            {cat.nombre}
-          </span>
-        </a>
-      ))}
+            <span class="font-texto text-xs font-medium tracking-wider text-texto uppercase transition-colors group-hover:text-borde sm:text-sm">
+              {cat.nombre}
+            </span>
+          </a>
+        ))
+      }
     </div>
   </Contenedor>
 </section>

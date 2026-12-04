@@ -13,17 +13,19 @@ import imgProceso from "@pack/imagenes/Joyería Marcelo_ Arte y Fuego.png";
     <div class="mx-auto max-w-3xl text-center" data-revelar>
       <div class="inline-flex items-center justify-center gap-3">
         <span class="h-px w-6 bg-borde"></span>
-        <p class="text-xs sm:text-sm font-semibold tracking-[0.25em] text-borde uppercase">
+        <p class="text-xs font-semibold tracking-[0.25em] text-borde uppercase sm:text-sm">
           EL PROCESO ARTESANAL
         </p>
         <span class="h-px w-6 bg-borde"></span>
       </div>
 
-      <h2 class="mt-3 font-titulos text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-texto leading-tight">
+      <h2
+        class="mt-3 font-titulos text-3xl leading-tight font-bold tracking-tight text-texto sm:text-4xl md:text-5xl"
+      >
         La belleza en su forma más pura
       </h2>
 
-      <p class="mt-4 font-texto text-base sm:text-lg leading-relaxed text-texto-suave">
+      <p class="mt-4 font-texto text-base leading-relaxed text-texto-suave sm:text-lg">
         Trabajamos exclusivamente con metales nobles: oro y plata 625 legítima . Todo comienza en el
         taller, donde el metal se funde al fuego, se forja a mano y se pule con paciencia
         milimétrica hasta encontrar su brillo perfecto. Moldeamos a pulso joyas con alma, creadas
@@ -33,8 +35,10 @@ import imgProceso from "@pack/imagenes/Joyería Marcelo_ Arte y Fuego.png";
 
     <!-- Fotografía del proceso orfebre ubicada debajo del texto -->
     <div class="mt-8 sm:mt-10" data-revelar>
-      <div class="group relative overflow-hidden bg-superficie p-2.5 sm:p-3 borde-marca shadow-marca">
-        <div class="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-fondo/50">
+      <div
+        class="group relative overflow-hidden bg-superficie p-2.5 shadow-marca borde-marca sm:p-3"
+      >
+        <div class="relative aspect-[16/9] w-full overflow-hidden bg-fondo/50 sm:aspect-[21/9]">
           <Image
             src={imgProceso}
             alt="Joyería Marcelo_ Arte y Fuego.png"
